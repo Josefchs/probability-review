@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>概率论与数理统计 · 刷题站</title>
+<style>
+*{box-sizing:border-box}
+:root{
+  --bg:#f5f3ee; --panel:#fff; --ink:#1d2430; --muted:#6b7280; --line:#e7e2d8;
+  --accent:#3157c8; --accent-2:#4f73e0; --accent-soft:#eef2ff;
+  --ok:#127a46; --ok-soft:#e9f7ef; --bad:#b42323; --bad-soft:#fdecec;
+  --pend:#946200; --pend-soft:#fff6e0;
+  --radius:16px; --shadow:0 1px 2px rgba(16,24,40,.04), 0 8px 24px rgba(16,24,40,.05);
+}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font:15px/1.7 system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+button{font:inherit;color:inherit;cursor:pointer}
+button:disabled{cursor:default;opacity:.92}
+.app{display:flex;min-height:100vh}
+
+/* ---------- sidebar ---------- */
+.sidebar{
+  width:272px;flex:0 0 272px;background:var(--panel);border-right:1px solid var(--line);
+  padding:18px 14px 30px;display:flex;flex-direction:column;gap:14px;
+  position:sticky;top:0;height:100vh;overflow-y:auto;z-index:30;
+}
+.brand{display:flex;align-items:center;gap:10px;padding:2px 4px 2px}
+.brand-mark{
+  width:38px;height:38px;border-radius:11px;flex:0 0 38px;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,#3157c8,#6b8df0);color:#fff;font-size:22px;font-weight:800;
+  box-shadow:0 4px 12px rgba(49,87,200,.28);
+}
+.brand-title{font-size:15px;font-weight:800;letter-spacing:.01em;line-height:1.3}
+.brand-sub{font-size:11.5px;color:var(--muted);margin-top:1px}
+.progress-card{
+  background:linear-gradient(160deg,#f3f5ff,#fbfbff);border:1px solid #e3e8fb;border-radius:13px;padding:11px 13px;
+}
+.progress-top{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:#44506a;font-weight:600}
+.progress-top b{color:var(--accent);font-size:13px}
+.bar{height:7px;background:#e4e9f7;border-radius:99px;margin:8px 0 7px;overflow:hidden}
+.bar-fill{height:100%;width:0;background:linear-gradient(90deg,#3157c8,#6b8df0);border-radius:99px;transition:width .35s}
+.progress-sub{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted)}
+.progress-sub b{color:#2f3442;font-weight:700}
+.quick{display:flex;flex-direction:column;gap:8px}
+.quick-row{display:flex;gap:8px}
+.quick-row .btn{flex:1;padding:8px 8px;font-size:13px}
+.side-section{display:flex;flex-direction:column;gap:6px}
+.side-label{font-size:11px;letter-spacing:.09em;color:#98a1ae;font-weight:700;text-transform:uppercase;padding:0 4px}
+.nav-item{
+  display:flex;justify-content:space-between;align-items:center;width:100%;border:0;background:transparent;
+  padding:7px 10px;border-radius:9px;font-size:13.5px;color:#354053;text-align:left;transition:background .15s;
+}
+.nav-item:hover{background:#f1f3f8}
+.nav-item.active{background:var(--accent-soft);color:var(--accent);font-weight:700}
+.nav-item .count{font-size:11.5px;color:#98a1ae;font-variant-numeric:tabular-nums}
+.nav-item.active .count{color:var(--accent)}
+.kp-group{margin:1px 0}
+.kp-group summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:6px 10px;border-radius:9px;font-size:12.5px;font-weight:700;color:#4b5565}
+.kp-group summary::-webkit-details-marker{display:none}
+.kp-group summary:hover{background:#f1f3f8}
+.kp-group .kp-count{font-size:11px;color:#98a1ae;font-weight:500}
+.kp-group .nav-item{padding:5px 10px 5px 18px;font-size:12.5px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 2px}
+.chip{
+  border:1px solid var(--line);background:#fff;border-radius:99px;padding:4px 10px;font-size:12.5px;color:#4b5565;transition:all .15s;
+}
+.chip small{color:#9aa3b2;font-size:10.5px;margin-left:2px}
+.chip:hover{border-color:#c6d0ea;background:#f8faff}
+.chip.active{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+.chip.active small{color:rgba(255,255,255,.8)}
+.search{
+  width:100%;padding:8px 11px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:13px;
+  background:#fbfbf9;color:var(--ink);outline:none;transition:border-color .15s, box-shadow .15s;
+}
+.search:focus{border-color:#9db0ea;box-shadow:0 0 0 3px rgba(79,115,224,.12);background:#fff}
+.side-foot{margin-top:auto;display:flex;flex-direction:column;gap:4px;padding:6px 4px 0;border-top:1px dashed var(--line)}
+.link-btn{border:0;background:none;padding:2px 0;color:var(--muted);font-size:12px;text-align:left;text-decoration:underline;text-underline-offset:2px}
+.link-btn:hover{color:var(--bad)}
+.foot-note{font-size:11px;color:#a2a9b5}
+
+/* ---------- buttons ---------- */
+.btn{
+  border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 15px;font-size:13.5px;font-weight:600;
+  color:#374151;transition:all .15s;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+}
+.btn:hover:not(:disabled){background:#f6f7fb;border-color:#cbd5e8}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 2px 8px rgba(49,87,200,.22)}
+.btn.primary:hover:not(:disabled){background:#2748ab;border-color:#2748ab}
+.btn.ghost{background:transparent}
+.btn.block{width:100%}
+.btn.sm{padding:5px 11px;font-size:12px}
+.btn.ok-btn{background:var(--ok-soft);border-color:#bfe5cf;color:var(--ok)}
+.btn.ok-btn:hover,.btn.ok-btn.on{background:var(--ok);border-color:var(--ok);color:#fff}
+.btn.bad-btn{background:var(--bad-soft);border-color:#f0c4c4;color:var(--bad)}
+.btn.bad-btn:hover,.btn.bad-btn.on{background:var(--bad);border-color:var(--bad);color:#fff}
+.icon-btn{border:0;background:transparent;font-size:18px;line-height:1;padding:6px 8px;border-radius:8px;color:#4b5565}
+.icon-btn:hover{background:#eef1f7}
+.only-mobile{display:none}
+
+/* ---------- layout ---------- */
+.main-wrap{flex:1;min-width:0;display:flex;flex-direction:column}
+.topbar{
+  position:sticky;top:0;z-index:10;background:rgba(245,243,238,.9);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);padding:11px 26px;display:flex;align-items:center;gap:12px;
+}
+.top-text{flex:1;min-width:0}
+.crumb{font-size:13.5px;font-weight:700;color:#2b3547;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.counter{font-size:11.5px;color:var(--muted);margin-top:1px}
+.top-actions{display:flex;gap:8px;align-items:center;flex-shrink:0}
+.top-progress{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:transparent}
+.top-progress>div{height:100%;width:0;background:linear-gradient(90deg,#3157c8,#7d9bf2);transition:width .3s}
+.main{max-width:920px;width:100%;margin:0 auto;padding:22px 24px 70px;flex:1}
+
+/* ---------- question card ---------- */
+#qpage{animation:none}
+.page-enter{animation:pagein .22s ease}
+@keyframes pagein{from{opacity:.35;transform:translateX(var(--dx,16px))}to{opacity:1;transform:none}}
+.q-item{margin-bottom:22px;scroll-margin-top:90px}
+.q-item .question-body{transition:box-shadow .3s,border-color .3s}
+.q-item.flash .question-body{border-color:#9db0ea;box-shadow:0 0 0 3px rgba(79,115,224,.35), var(--shadow)}
+.page-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:24px}
+.page-nav .btn{min-width:112px}
+.page-size{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:10px;padding:3px 8px}
+.page-size select{border:0;background:transparent;font:inherit;color:var(--ink);outline:none;cursor:pointer;padding:2px 0}
+.card-meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:12px}
+.tag{font-size:11.5px;font-weight:600;padding:2px 9px;border-radius:99px;background:#eceff5;color:#4a5568;line-height:1.7}
+.tag.type{background:#e9eefe;color:var(--accent)}
+.tag.ghost{background:transparent;border:1px solid var(--line);color:#7b8494}
+.tag.ok{background:var(--ok-soft);color:var(--ok)}
+.tag.bad{background:var(--bad-soft);color:var(--bad)}
+.tag.pending{background:var(--pend-soft);color:var(--pend)}
+.tag.kp{background:#e8f5ee;color:#2b7a56}
+.topics-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:2px 2px 18px}
+.topics-head h2{margin:0;font-size:20px;letter-spacing:-.01em}
+.topics-head p{margin:5px 0 0;font-size:13px;color:var(--muted)}
+.topic-chapter{margin-bottom:22px}
+.topic-chapter-head{display:flex;justify-content:space-between;align-items:center;margin:0 2px 8px}
+.topic-chapter-head h3{margin:0;font-size:14.5px;color:#2b3547}
+.topic-chapter-head .muted{font-size:12px}
+.topic-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.topic-card{text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:13px 15px;box-shadow:var(--shadow);transition:border-color .15s,transform .15s,box-shadow .15s;display:flex;flex-direction:column;gap:7px}
+.topic-card:hover{border-color:#b9c6ec;transform:translateY(-1px)}
+.topic-card.active{border-color:var(--accent);box-shadow:0 0 0 3px rgba(79,115,224,.16)}
+.topic-title{font-size:14.5px;font-weight:700;color:#1d2430}
+.topic-desc{font-size:12.5px;color:var(--muted);line-height:1.5;min-height:2.2em}
+.topic-meta{display:flex;justify-content:space-between;font-size:12px;color:#6b7280}
+.topic-bar{margin:0;height:6px}
+.question-body{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px 28px 22px}
+.stem{font-size:16.5px;line-height:2;color:#1b2230;letter-spacing:.01em;word-break:break-word}
+.stem .math,.options .math,.answer-box .math,.self-judge .math{font-family:"Cambria Math","STIX Two Math","Times New Roman",serif;font-size:1.06em}
+
+/* math */
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .18em;line-height:1.15;font-size:.92em}
+.frac>.num{border-bottom:1.1px solid currentColor;padding:0 .22em}
+.frac>.den{padding:0 .22em}
+.sqrt{display:inline-flex;align-items:flex-start;vertical-align:middle}
+.sqrt>.rad{line-height:1;font-size:1.08em;margin-right:.03em}
+.sqrt>.rad-body{border-top:1.1px solid currentColor;padding:0 .12em 0 .06em;line-height:1.15}
+.sqrt>.sqrt-idx{font-size:.6em;margin-right:-.35em;margin-top:-.2em}
+.bar{text-decoration:overline;text-decoration-thickness:1px}
+.hat{display:inline-block;position:relative}
+.hat::after{content:"\0302";position:absolute;left:50%;transform:translateX(-50%);top:.02em;font-size:1em;line-height:1;pointer-events:none}
+.math sub,.math sup{font-size:.72em;line-height:0}
+.fn{font-style:normal;margin-right:.08em}
+
+/* options */
+.options{display:flex;flex-direction:column;gap:9px;margin-top:18px}
+.opt{
+  display:flex;align-items:flex-start;gap:11px;width:100%;text-align:left;
+  border:1.5px solid var(--line);background:#fcfcfb;border-radius:12px;padding:11px 14px;
+  font-size:15px;line-height:1.75;transition:all .15s;color:#242c3a;
+}
+.opt:hover:not(:disabled){border-color:#b9c6ec;background:#f7f9ff}
+.opt-key{
+  flex:0 0 24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:#eef1f6;color:#4b5565;font-size:12.5px;font-weight:800;margin-top:1px;transition:all .15s;
+}
+.opt:hover:not(:disabled) .opt-key{background:#dbe4fb;color:var(--accent)}
+.opt.correct{border-color:#9fd5b5;background:var(--ok-soft)}
+.opt.correct .opt-key{background:var(--ok);color:#fff}
+.opt.wrong{border-color:#e9b1b1;background:var(--bad-soft)}
+.opt.wrong .opt-key{background:var(--bad);color:#fff}
+.opt.dim{opacity:.55}
+
+/* blank */
+.blank-row{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
+.blank-input{
+  flex:1;min-width:200px;padding:10px 13px;border:1.5px solid var(--line);border-radius:11px;font:inherit;font-size:15px;
+  outline:none;background:#fcfcfb;transition:border-color .15s, box-shadow .15s;
+}
+.blank-input:focus{border-color:#9db0ea;box-shadow:0 0 0 3px rgba(79,115,224,.13);background:#fff}
+.blank-input:disabled{background:#f6f7f5;color:#3c4554}
+.blank-input.shake{animation:shake .35s}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+
+/* answer box */
+.answer-box{margin-top:18px;border-radius:13px;padding:14px 16px;background:#fafaf8;border:1px solid var(--line);font-size:14.5px;line-height:1.9}
+.result{font-weight:700;font-size:14.5px;margin-bottom:4px}
+.result.ok{color:var(--ok)}
+.result.bad{color:var(--bad)}
+.result.neutral{color:var(--pend);font-weight:600}
+.ans-line{margin:4px 0}
+.analysis{margin-top:8px;color:#374151;white-space:normal;word-break:break-word}
+.analysis b{color:#2b3547}
+.sol-text{margin-top:4px;line-height:2;word-break:break-word}
+.sol-actions{margin-top:18px}
+.box-foot{margin-top:10px;display:flex;gap:14px;align-items:center}
+.self-judge{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}
+.judge-label{font-size:12.5px;color:var(--muted)}
+
+/* nav */
+.card-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px}
+.card-nav .btn{min-width:112px}
+.nav-pos{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.empty{background:var(--panel);border:1px dashed var(--line);border-radius:var(--radius);padding:56px 24px;text-align:center;color:#4b5565}
+.empty-icon{font-size:34px;margin-bottom:8px}
+.empty p{margin:4px 0}
+.muted{color:var(--muted);font-size:13px}
+.main-foot{margin-top:26px;text-align:center;font-size:11.5px;color:#a4abb6}
+
+/* modal */
+.modal{
+  position:fixed;left:50%;top:50%;transform:translate(-50%,-48%) scale(.97);opacity:0;pointer-events:none;
+  width:min(560px,92vw);max-height:80vh;background:var(--panel);border-radius:18px;box-shadow:0 24px 70px rgba(15,23,42,.28);
+  z-index:50;display:flex;flex-direction:column;transition:all .18s;border:1px solid var(--line);
+}
+.modal.open{opacity:1;pointer-events:auto;transform:translate(-50%,-50%) scale(1)}
+.modal-head{display:flex;justify-content:space-between;align-items:center;padding:14px 18px 10px;font-size:15px;border-bottom:1px solid var(--line)}
+.modal-body{padding:14px 18px 20px;overflow-y:auto}
+.sheet-legend{display:flex;gap:14px;font-size:11.5px;color:var(--muted);margin-bottom:10px;flex-wrap:wrap}
+.lg{display:inline-flex;align-items:center;gap:4px}
+.lg::before{content:"";width:10px;height:10px;border-radius:3px;background:#e8ebf1;display:inline-block}
+.lg.ok::before{background:#a7dcc0}.lg.bad::before{background:#f0b6b6}.lg.pending::before{background:#f3d489}
+.lg.cur::before{outline:2px solid var(--accent);outline-offset:1px}
+.sheet-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:7px}
+.sheet-item{
+  border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 4px;font-size:12px;font-weight:600;
+  color:#3b4557;font-variant-numeric:tabular-nums;transition:all .12s;
+}
+.sheet-item:hover{border-color:#aebdea;background:#f7f9ff}
+.sheet-item.ok{background:var(--ok-soft);border-color:#b6e0c8;color:var(--ok)}
+.sheet-item.bad{background:var(--bad-soft);border-color:#eebbbb;color:var(--bad)}
+.sheet-item.pending{background:var(--pend-soft);border-color:#ecd193;color:var(--pend)}
+.sheet-item.cur{outline:2px solid var(--accent);outline-offset:1px}
+.overlay{position:fixed;inset:0;background:rgba(15,23,42,.38);z-index:20;display:none}
+.overlay.open{display:block}
+
+/* mobile */
+@media (max-width:860px){
+  .sidebar{
+    position:fixed;left:0;top:0;bottom:0;transform:translateX(-105%);transition:transform .2s ease;
+    box-shadow:0 0 40px rgba(15,23,42,.22);
+  }
+  .sidebar.open{transform:none}
+  .only-mobile{display:inline-flex}
+  .topbar{padding:9px 14px}
+  .main{padding:14px 12px 60px}
+  .question-body{padding:17px 15px 16px;border-radius:14px}
+  .stem{font-size:15.5px}
+  .opt{font-size:14.5px;padding:9px 11px}
+  .card-nav .btn{min-width:96px;padding:8px 10px}
+  .page-nav .btn{min-width:96px;padding:8px 10px}
+  .page-size{display:none}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-mark">π</div>
+      <div>
+        <div class="brand-title">概率论与数理统计</div>
+        <div class="brand-sub" id="brandSub">复习题库 · 8 套 158 题</div>
+      </div>
+    </div>
+
+    <div class="progress-card">
+      <div class="progress-top"><span>练习进度</span><b id="progText">0 / 117</b></div>
+      <div class="bar"><div class="bar-fill" id="progFill"></div></div>
+      <div class="progress-sub"><span>正确率 <b id="accText">—</b></span><span>错题 <b id="wrongText">0</b></span></div>
+    </div>
+
+    <div class="quick">
+      <button class="btn primary block" id="btnContinue">继续练习</button>
+      <div class="quick-row">
+        <button class="btn ghost" id="btnRandom">随机 10 题</button>
+        <button class="btn ghost" id="btnWrong">错题本</button>
+      </div>
+    </div>
+
+    <div class="side-section">
+      <div class="side-label">试卷</div>
+      <div id="paperNav"></div>
+    </div>
+    <div class="side-section">
+      <div class="side-label">知识点</div>
+      <div id="topicNav"></div>
+    </div>
+    <div class="side-section">
+      <div class="side-label">题型</div>
+      <div id="typeNav" class="chips"></div>
+    </div>
+    <div class="side-section">
+      <div class="side-label">状态</div>
+      <div id="statusNav" class="chips"></div>
+    </div>
+    <div class="side-section">
+      <div class="side-label">搜索</div>
+      <input id="searchInput" class="search" placeholder="搜题干 / 解析 / 答案" autocomplete="off">
+    </div>
+
+    <div class="side-foot">
+      <button class="link-btn" id="btnReset">重置全部进度</button>
+      <span class="foot-note">进度仅保存在本机浏览器</span>
+    </div>
+  </aside>
+
+  <div class="main-wrap">
+    <header class="topbar">
+      <button class="icon-btn only-mobile" id="btnMenu" title="菜单">☰</button>
+      <div class="top-text">
+        <div class="crumb" id="crumb">全部试卷</div>
+        <div class="counter" id="counter">第 1 / 117 题</div>
+      </div>
+      <div class="top-actions">
+        <label class="page-size" title="每页显示题数">每页
+          <select id="pageSizeSel">
+            <option value="5">5 题</option>
+            <option value="8">8 题</option>
+            <option value="10">10 题</option>
+          </select>
+        </label>
+        <button class="btn ghost sm" id="btnExitRandom" style="display:none">退出随机</button>
+        <button class="btn ghost" id="btnCard">答题卡</button>
+      </div>
+      <div class="top-progress"><div id="topFill"></div></div>
+    </header>
+
+    <main class="main">
+      <div id="qpage"></div>
+      <div class="main-foot" id="mainFoot">概率论与数理统计 · 8 套题库 · 离线可用，进度自动保存在本机</div>
+    </main>
+  </div>
+</div>
+
+<div class="overlay" id="overlay"></div>
+
+<div class="modal" id="modal">
+  <div class="modal-head"><b>答题卡</b><button class="icon-btn" id="btnCloseModal">✕</button></div>
+  <div class="modal-body" id="modalBody"></div>
+</div>
+
+<script id="bank-data" type="application/json">{"meta":{"title":"概率论与数理统计 题库（复习卷 1-6 + 综合测试一、二）","version":"1.1","created":"2026-11-25","sources":["复习卷1.pdf（概率论与数理统计（1））","复习卷2.pdf（概率论与数理统计（2）～（6），每套 3 页 + 1 页空白）","Desktop/daan/*.png（手写/印刷答案扫描件）","Desktop/daan 综合测试（一）（二）扫描件（2026-12-16 新增四张图片）"],"notation":"公式用纯文本 + Unicode 数学符号，如 x̄、²、√、∫、χ²、Φ；可在前端用 KaTeX 再做二次排版。","stats":{"papers":8,"total":158,"by_type":{"choice":55,"blank":56,"solution":47}},"counts":{"choice":55,"blank":56,"solution":47}},"papers":[{"id":"paper-1","title":"概率论与数理统计（1）","source":"复习卷1.pdf / daan: 1.png, 2.png, 3.png, 4.png","sections":[{"id":"choice","title":"一、单项选择题","questions":[{"id":"1-1","no":1,"type":"choice","stem":"设 A, B, C 表示三个随机事件，则“A 不发生且 B, C 中至少有一事件发生”可表示为（　）","options":{"A":"ĀBC","B":"ĀB∪C","C":"Ā(B∪C)","D":"Ā∪BC"},"answer":"C","analysis":"“A 不发生”为 Ā，“B, C 至少有一个发生”为 B∪C，二者同时发生取交，得 Ā(B∪C)。注意选项 B 中 ĀB∪C=(ĀB)∪C，与题意不符。","kps":["event_ops"]},{"id":"1-2","no":2,"type":"choice","stem":"连续型随机变量 X 的分布函数 F(x)= 0（x≤0）；$\\frac{1}{2}kx^2+x$（0\u003cx\u003c2）；1（x≥2），则系数 k=（　）","options":{"A":"$\\frac{1}{2}$","B":"$-\\frac{1}{2}$","C":"2","D":"-2"},"answer":"B","analysis":"由 F(2)=1 得 2k+2=1，故 $k=-\\frac{1}{2}$；此时 F 在 (0,2) 上导数为 $1-\\frac{x}{2}\u003e0$，仍单调递增，合题意。","kps":["pdf"]},{"id":"1-3","no":3,"type":"choice","stem":"把 1, 2, 3, 4, 5 各写在一张纸片上，任取其中三个排成自左而右的次序所得三位数是奇数的概率是（　）","options":{"A":"0.6","B":"0.4","C":"0.5","D":"0.3"},"answer":"A","analysis":"只看个位：个位取到奇数的概率为 $\\frac{3}{5}=0.6$，与十位、百位无关（对称性）。","kps":["classical"]},{"id":"1-4","no":4,"type":"choice","stem":"设随机变量 X 服从正态分布 N(2,5)，则 Y=2X+1 服从（　）","options":{"A":"N(5,11)","B":"N(5,10)","C":"N(5,20)","D":"以上答案都不对"},"answer":"C","analysis":"E(Y)=2×2+1=5，D(Y)=2²×5=20；正态分布的线性变换仍服从正态分布。","kps":["transform"]},{"id":"1-5","no":5,"type":"choice","stem":"设 X₁, X₂, X₃ 是取自总体 X~N(μ,1) 的样本，则下列 μ 的无偏估计量中哪个最有效（　）","options":{"A":"$\\hat{\\mu}_1=\\frac{1}{2}X_1+\\frac{1}{3}X_2+\\frac{1}{6}X_3$","B":"$\\hat{\\mu}_2=\\frac{1}{3}X_1+\\frac{2}{9}X_2+\\frac{4}{9}X_3$","C":"$\\hat{\\mu}_3=\\frac{1}{6}X_1+\\frac{1}{6}X_2+\\frac{2}{3}X_3$","D":"$\\hat{\\mu}_4=\\frac{1}{3}X_1+\\frac{1}{3}X_2+\\frac{1}{3}X_3$"},"answer":"D","analysis":"方差依次为 A:$\\frac{14}{36}\\approx0.389$，B:$\\frac{29}{81}\\approx0.358$，C:$\\frac{18}{36}=0.5$，D:$3\\times\\frac{1}{9}=\\frac{1}{3}\\approx0.333$，D 最小故最有效。","kps":["unbiased"]},{"id":"1-6","no":6,"type":"choice","stem":"设随机变量 X, Y 相互独立，且 X 服从参数为 3 的泊松分布，Y 服从区间 (0,6) 上的均匀分布，则 D(3X-2Y+1)=（　）","options":{"A":"39","B":"4","C":"40","D":"15"},"answer":"A","analysis":"D(3X-2Y+1)=9D(X)+4D(Y)=$9\\times3+4\\times\\frac{6^2}{12}=27+12=39$。","kps":["expectation"]}]},{"id":"blank","title":"二、填空题","questions":[{"id":"1-B1","no":1,"type":"blank","stem":"设事件 A, B 相互独立，P(A)=0.3，P(B)=0.5，则 P(B-A)=____。","answer":"0.35","analysis":"P(B-A)=P(B)-P(AB)=0.5-0.3×0.5=0.35。","kps":["independence"]},{"id":"1-B2","no":2,"type":"blank","stem":"设随机变量 X 的方差 D(X) 存在，且 D(X)\u003e0，令 Y=-X，则 $\\rho_{XY}$=____。","answer":"-1","analysis":"Y 与 X 完全负线性相关，故相关系数为 -1。","kps":["covariance"]},{"id":"1-B3","no":3,"type":"blank","stem":"设随机变量 X 服从二项分布 B(20,0.4)，则 E(X-3)=____。","answer":"5","analysis":"E(X)=np=20×0.4=8，故 E(X-3)=8-3=5。","kps":["expectation"]},{"id":"1-B4","no":4,"type":"blank","stem":"某医院用某种新药医治流感，其中 75% 的病人服此药，25% 的病人不服此药。已知 5 天后服此药的病人有 70% 痊愈，不服此药的病人有 10% 可以痊愈，则 5 天后病人痊愈的概率为____；若某病人 5 天后痊愈，求他是服此药而痊愈的概率为____。","answer":"0.55；$\\frac{21}{22}$（≈0.9545）","analysis":"全概率公式：0.75×0.7+0.25×0.1=0.55；贝叶斯公式：$\\frac{0.75\\times0.7}{0.55}=\\frac{21}{22}\\approx0.9545$。","kps":["conditional"]},{"id":"1-B5","no":5,"type":"blank","stem":"设二维随机变量 (X,Y)~N(μ₁,μ₂,σ₁²,σ₂²,ρ)，且 X 与 Y 相互独立，则 ρ=____。","answer":"0","analysis":"二维正态中 X 与 Y 独立 ⇔ 不相关 ⇔ ρ=0。","kps":["normal2d"]},{"id":"1-B6","no":6,"type":"blank","stem":"设 X₁, X₂, …, Xₙ 是来自参数为 λ 的指数分布的样本，则 λ 的矩估计量为____。","answer":"$\\frac{1}{\\bar{X}}$","analysis":"$E(X)=\\frac{1}{\\lambda}$，用样本均值代替 $E(X)$ 得 $\\hat{\\lambda}=\\frac{1}{\\bar{X}}$。","kps":["moment"]},{"id":"1-B7","no":7,"type":"blank","stem":"设 X₁, X₂ 来自 N(0,σ²) 的样本，则 $\\left(\\frac{X_1+X_2}{X_1-X_2}\\right)^2$ 服从____（写出分布与参数）。","answer":"F(1,1)","analysis":"X₁+X₂~N(0,2σ²)，X₁-X₂~N(0,2σ²) 且相互独立，二者标准化后之比的平方服从 F(1,1)。","kps":["sampling_dist"]}]},{"id":"solution","title":"三、解答题","questions":[{"id":"1-S3","no":"三","type":"solution","stem":"将一枚硬币连掷 100 次，试用中心极限定理计算出现正面的次数大于 60 的概率。","answer":"≈0.0228","solution":"设 X 为 100 次投掷中出现正面的次数，则 X~B(100,0.5)。\nE(X)=100×0.5=50，D(X)=100×0.5×0.5=25。\n由中心极限定理，$\\frac{X-50}{5}$ 近似服从 N(0,1)。\n所求概率：$P\\{X\u003e60\\}=1-P\\{X\\leq 60\\}=1-P\\left\\{\\frac{X-50}{5}\\leq\\frac{60-50}{5}\\right\\}\\approx1-\\Phi(2)=1-0.9772=0.0228$。","kps":["clt"]},{"id":"1-S4","no":"四","type":"solution","stem":"设二维随机变量 (X,Y) 的联合概率密度为 f(x,y)=4x²（0\u003cx\u003c1，0\u003cy\u003cx），其他为 0。(1) 求边缘概率密度 $f_X(x)$ 和 $f_Y(y)$；(2) 判断 X 与 Y 是否相互独立并给出理由。","answer":"$f_X(x)=4x^3\\ (0\u003cx\u003c1)$；$f_Y(y)=\\frac{4}{3}(1-y^3)\\ (0\u003cy\u003c1)$；X 与 Y 不相互独立","solution":"(1) 当 0\u003cx\u003c1 时，$f_X(x)=\\int_0^x 4x^2\\,dy=4x^3$；其他情况 $f_X(x)=0$。\n当 0\u003cy\u003c1 时，$f_Y(y)=\\int_y^1 4x^2\\,dx=\\frac{4}{3}(1-y^3)$；其他情况 $f_Y(y)=0$。\n(2) 在 0\u003cx\u003c1，0\u003cy\u003c1 时，$f_X(x)\\cdot f_Y(y)=4x^3\\cdot\\frac{4}{3}(1-y^3)\\neq f(x,y)$，故 X, Y 不相互独立。","kps":["joint"]},{"id":"1-S5","no":"五","type":"solution","stem":"设 X 的分布律为 $P\\{X=x\\}=p(1-p)^{x-1}$，x=1,2,…，其中 p (0\u003cp\u003c1) 为未知参数。求 p 的极大似然估计量。","answer":"$\\hat{p}=\\frac{1}{\\bar{X}}$","solution":"似然函数 $L(p)=\\prod_{i=1}^{n} p(1-p)^{x_i-1}=p^n(1-p)^{\\sum x_i-n}$。\n取对数：$\\ln L(p)=n\\ln p+(\\sum x_i-n)\\ln(1-p)$。\n令 $\\frac{d\\ln L}{dp}=\\frac{n}{p}-\\frac{\\sum x_i-n}{1-p}=0$，解得 $p=\\frac{1}{\\frac{1}{n}\\sum x_i}$。\n故 p 的极大似然估计量为 $\\hat{p}=\\frac{1}{\\bar{X}}$。","kps":["mle"]},{"id":"1-S6","no":"六","type":"solution","stem":"一批钢件的 20 个样品的屈服点（T/cm²）为 4.98 5.11 5.20 5.20 5.11 5.00 5.61 4.88 5.27 5.38 5.46 5.27 5.23 4.96 5.35 5.15 5.35 4.77 5.38 5.54。设屈服点近似服从正态分布，求：(1) 总体均值 μ 的 95% 置信区间；(2) 总体标准差 σ 的 95% 置信区间（结果保留三位小数）。","answer":"μ: (5.107, 5.313)；σ: (0.168, 0.322)","solution":"x̄=5.21，s=0.2203，n=20，α=0.05，查表 t₀.₀₂₅(19)=2.0930。\n(1) μ 的 1-α 置信区间为 $\\left(\\bar{x}-t_{\\alpha/2}(n-1)\\frac{s}{\\sqrt{n}},\\ \\bar{x}+t_{\\alpha/2}(n-1)\\frac{s}{\\sqrt{n}}\\right)$。\n$t_{\\alpha/2}(n-1)\\frac{s}{\\sqrt{n}}=2.0930\\times\\frac{0.2203}{\\sqrt{20}}=0.1031$，故 μ 的 95% 置信区间为 (5.107, 5.313)。\n(2) σ 的 1-α 置信区间为 $\\left(\\sqrt{\\frac{(n-1)s^2}{\\chi^2_{\\alpha/2}(n-1)}},\\ \\sqrt{\\frac{(n-1)s^2}{\\chi^2_{1-\\alpha/2}(n-1)}}\\right)$，\nχ²₀.₉₇₅(19)=8.907，χ²₀.₀₂₅(19)=32.852，故 σ 的 95% 置信区间为 (0.168, 0.322)。","kps":["ci_mean","ci_var"]},{"id":"1-S7","no":"七","type":"solution","stem":"某厂生产的一批滚珠的直径 X~N(μ,2.6²)，现抽样 100 个，测得样本平均值 x̄=11.2cm，问这批滚珠的平均直径能否认为是 12cm？（取 α=0.05）","answer":"拒绝 H₀，不能认为平均直径是 12cm（|u|=3.077\u003e1.96）","solution":"原假设 H₀: μ=μ₀=12，H₁: μ≠μ₀。\n检验统计量 $U=\\frac{\\bar{X}-\\mu_0}{\\sigma/\\sqrt{n}}$。\n拒绝域 $W=\\{|U|\u003ez_{\\alpha/2}\\}$，$z_{0.025}=1.96$，即 $W=\\{|U|\u003e1.96\\}$。\n$|u|=\\frac{|11.2-12|}{2.6/\\sqrt{100}}=\\frac{0.8}{0.26}=3.077\u003e1.96$，因为 u∈W，故拒绝 H₀。\n即在显著性水平 α=0.05 下，不能认为滚珠的直径是 12cm。","kps":["testing"]}]}]},{"id":"paper-2","title":"概率论与数理统计（2）","source":"复习卷2.pdf 第 1-3 页 / daan: 1 (1).png, 2 (1).png, 3 (1).png, 4 (1).png","sections":[{"id":"choice","title":"一、单项选择题","questions":[{"id":"2-1","no":1,"type":"choice","stem":"若两事件 A, B 满足 P(AB)=0，则（　）","options":{"A":"AB 是不可能事件","B":"AB 未必是不可能事件","C":"A, B 互不相容","D":"P(A)=0 或 P(B)=0"},"answer":"B","analysis":"概率为 0 的事件不一定是不可能事件（如连续型变量取某一确定值），故 AB 未必是不可能事件。","kps":["event_ops"]},{"id":"2-2","no":2,"type":"choice","stem":"设随机变量 X 的分布律为 $P\\{X=k\\}=\\frac{a}{2^k}$，k=1,2,…，则系数 a=（　）","options":{"A":"0.5","B":"1","C":"3","D":"7"},"answer":"B","analysis":"$\\sum_{k\\ge 1}\\frac{a}{2^k}=a\\cdot\\frac{\\frac{1}{2}}{1-\\frac{1}{2}}=a=1$，故 $a=1$。","kps":["pdf"]},{"id":"2-3","no":3,"type":"choice","stem":"在相同条件下，相互独立地进行 5 次射击，每次射击命中的概率都是 0.6，则击中目标的次数 X 服从的分布为（　）","options":{"A":"均匀分布","B":"泊松分布","C":"二项分布","D":"正态分布"},"answer":"C","analysis":"n 次独立重复试验中某事件发生的次数服从二项分布，X~B(5,0.6)。","kps":["common_dist"]},{"id":"2-4","no":4,"type":"choice","stem":"设二维随机变量 (X,Y) 的分布律如右表（X 取 0,2,3；Y 取 0,2,3；P{X=0,Y=0}=0.2, P{X=0,Y=2}=0.1, P{X=0,Y=3}=0；P{X=2,Y=0}=0.3, P{X=2,Y=2}=0.1, P{X=2,Y=3}=0.1；P{X=3,Y=0}=0.1, P{X=3,Y=2}=0, P{X=3,Y=3}=0.1），则 P{X=Y}=（　）","options":{"A":"0.3","B":"0.4","C":"0.5","D":"0.6"},"answer":"B","analysis":"P{X=Y}=P{X=0,Y=0}+P{X=2,Y=2}+P{X=3,Y=3}=0.2+0.1+0.1=0.4。","kps":["joint"]},{"id":"2-5","no":5,"type":"choice","stem":"设随机变量 X 的概率密度函数为 $f(x)=\\frac{1}{2\\lambda}e^{-\\frac{|x|}{\\lambda}}$（λ\u003e0 常数），则 Y=4X 的概率密度是（　）","options":{"A":"$f(y)=\\frac{1}{8\\lambda}e^{-\\frac{|y|}{4\\lambda}}$","B":"$f(y)=\\frac{1}{2\\lambda}e^{-\\frac{|y|}{4\\lambda}}$","C":"$f(y)=\\frac{1}{2\\lambda}e^{-\\frac{|4y|}{\\lambda}}$","D":"$f(y)=\\frac{1}{8\\lambda}e^{-\\frac{|4y|}{\\lambda}}$"},"answer":"A","analysis":"由 $y=4x$ 得 $x=\\frac{y}{4}$，$f_Y(y)=\\frac{1}{4}f\\left(\\frac{y}{4}\\right)=\\frac{1}{8\\lambda}e^{-\\frac{|y|}{4\\lambda}}$。","kps":["transform"]},{"id":"2-6","no":6,"type":"choice","stem":"设 X₁, X₂ 是来自总体 N(μ,3) 的容量为 2 的样本，其中 μ 为未知参数，则以下四个关于 μ 的估计量中，只有（　）不是 μ 的无偏估计量。","options":{"A":"$\\frac{1}{3}X_1+\\frac{2}{3}X_2$","B":"$\\frac{2}{3}X_1+\\frac{1}{3}X_2$","C":"$\\frac{1}{3}X_1-\\frac{2}{3}X_2$","D":"$\\frac{1}{2}X_1+\\frac{1}{2}X_2$"},"answer":"C","analysis":"无偏估计要求系数和为 1：A 为 1，B 为 1，D 为 1，而 C 的系数和为 $\\frac{1}{3}-\\frac{2}{3}=-\\frac{1}{3}\\neq1$。","kps":["unbiased"]},{"id":"2-7","no":7,"type":"choice","stem":"设 X₁, X₂, …, Xₙ 是取自 X~N(μ,σ²) 的样本，X̄ 与 S 分别为样本均值与标准差，则 X̄~（　）","options":{"A":"χ²(n)","B":"t(n)","C":"N(μ,σ²)","D":"$N\\left(\\mu,\\frac{\\sigma^2}{n}\\right)$"},"answer":"D","analysis":"$E(\\bar{X})=\\mu$，$D(\\bar{X})=\\frac{\\sigma^2}{n}$，且 $\\bar{X}$ 服从正态分布。","kps":["sample_stats"]}]},{"id":"blank","title":"二、填空题","questions":[{"id":"2-B1","no":1,"type":"blank","stem":"设随机事件 A, B 相互独立，P(A)=0.3，P(B)=0.4，则 P(A-B)=____。","answer":"0.18","analysis":"P(A-B)=P(A)-P(AB)=0.3-0.3×0.4=0.18。","kps":["independence"]},{"id":"2-B2","no":2,"type":"blank","stem":"设随机变量 X 的分布律如右表（X=0,1,2,3 的概率依次为 0.1,0.25,0.3,0.35），则 F(2.5)=____。","answer":"0.65","analysis":"F(2.5)=P{X≤2.5}=0.1+0.25+0.3=0.65。","kps":["pdf"]},{"id":"2-B3","no":3,"type":"blank","stem":"设随机变量 X 服从 [0,4] 上的均匀分布，则 P{3\u003cX\u003c5}=____。","answer":"0.25","analysis":"$P\\{3\u003cX\u003c5\\}=P\\{3\u003cX\u003c4\\}=\\frac{4-3}{4}=\\frac{1}{4}$。","kps":["common_dist"]},{"id":"2-B4","no":4,"type":"blank","stem":"一个口袋里装着大小相同的 5 个红球、3 个黄球，现从中一次取出两球，求取出的两球都是红球的概率是____。","answer":"$\\frac{5}{14}$","analysis":"$\\frac{C(5,2)}{C(8,2)}=\\frac{10}{28}=\\frac{5}{14}$。","kps":["classical"]},{"id":"2-B5","no":5,"type":"blank","stem":"设连续型随机变量 X 的分布函数为 F(x)=0（x\u003c0）；$\\frac{x^2}{4}$（0≤x\u003c2）；1（x≥2），则 X 的概率密度为____。","answer":"$f(x)=\\frac{x}{2}$（0≤x\u003c2），其他为 0","analysis":"对 F 求导：0≤x\u003c2 时 $f(x)=F'(x)=\\frac{x}{2}$，其余为 0。","kps":["pdf"]},{"id":"2-B6","no":6,"type":"blank","stem":"设 X~π(2)，Y~N(1,2)，且 X 与 Y 相互独立，则 D(3X-Y)=____。","answer":"20","analysis":"D(3X-Y)=9D(X)+D(Y)=9×2+2=20。","kps":["expectation"]},{"id":"2-B7","no":7,"type":"blank","stem":"从一批钉子中抽取 10 枚，测得其长度为（单位：cm）214, 210, 213, 215, 213, 212, 213, 210, 215, 212，这组样本观察值的样本均值 x̄=____，样本方差 s²=____。","answer":"212.7；3.1222","analysis":"Σx=2127，x̄=212.7；Σ(x-x̄)²=28.1，$s^2=\\frac{28.1}{9}\\approx3.1222$。","kps":["sample_stats"]}]},{"id":"solution","title":"三、解答题","questions":[{"id":"2-S3","no":"三","type":"solution","stem":"设播种用的小麦种子混有 3% 的二等种子，2% 的三等种子（其余为一等种子），用一等、二等、三等种子长出的麦穗含有 50 颗麦粒以上的概率分别为 0.5, 0.15, 0.1，求：(1) 这批种子结出的麦穗含有 50 颗麦粒以上的概率；(2) 这批种子结出的含有 50 颗麦粒以上麦穗中是一等种子长出的概率。","answer":"(1) 0.4815；(2) $\\frac{0.95\\times0.5}{0.4815}\\approx0.9865$","solution":"设 A₁, A₂, A₃ 分别表示一等、二等、三等种子，B 表示麦穗含 50 颗麦粒以上，P(A₁)=0.95, P(A₂)=0.03, P(A₃)=0.02。\n(1) 由全概率公式：P(B)=P(A₁)P(B|A₁)+P(A₂)P(B|A₂)+P(A₃)P(B|A₃)=0.95×0.5+0.03×0.15+0.02×0.1=0.4815。\n(2) 由贝叶斯公式：$P(A_1|B)=\\frac{P(A_1)P(B|A_1)}{P(B)}=\\frac{0.95\\times0.5}{0.4815}\\approx0.9865$。","kps":["conditional"]},{"id":"2-S4","no":"四","type":"solution","stem":"系统由 100 个相互独立起作用的部件组成，每个部件的损坏率为 0.1，系统要正常工作，至少有 85 个部件正常工作，求系统正常工作的概率。","answer":"≈0.9525","solution":"设 X 为损坏的部件数，则 X~B(100,0.1)。\nE(X)=100×0.1=10，D(X)=100×0.9×0.1=9。\n由中心极限定理，$\\frac{X-10}{3}$ 近似服从 N(0,1)。\n所求概率：$P\\{X\u003c15\\}=P\\left\\{\\frac{X-10}{3}\\leq\\frac{15-10}{3}\\right\\}\\approx\\Phi(1.67)=0.9525$。","kps":["clt"]},{"id":"2-S5","no":"五","type":"solution","stem":"设二维随机变量 (X,Y) 的概率密度函数为 $f(x,y)=ke^{-y}$（$0\u003cy\u003cx\u003c1$），其他为 0，其中 k 为常数。(1) 确定常数 k 的值；(2) 分别求 X, Y 的边缘密度函数 $f_X(x)$, $f_Y(y)$；(3) 判断 X 与 Y 是否相互独立？","answer":"$k=e$；$f_X(x)=e(1-e^{-x})\\ (0\\leq x\\leq 1)$；$f_Y(y)=e^{1-y}(1-y)\\ (0\\leq y\\leq 1)$；X 与 Y 不独立","solution":"(1) $1=\\int_0^1 dx\\int_0^x ke^{-y}dy=\\int_0^1 k(1-e^{-x})dx=k\\cdot e^{-1}$，故 $k=e$。\n(2) x\u003c0 或 x\u003e1 时 $f_X(x)$=0；$0\\leq x\\leq 1$ 时 $f_X(x)=\\int_0^x e\\cdot e^{-y}dy=e(1-e^{-x})$。\n y\u003c0 或 y\u003e1 时 $f_Y(y)$=0；$0\\leq y\\leq 1$ 时 $f_Y(y)=\\int_y^1 e\\cdot e^{-y}dx=e^{1-y}(1-y)$。\n(3) 当 x∈[0,1]，y∈[0,1] 时，$f_X(x)f_Y(y)\\neq f(x,y)$，故 X, Y 不相互独立。","kps":["joint"]},{"id":"2-S6","no":"六","type":"solution","stem":"设总体 X 的概率密度函数为 $f(x)=\\frac{2(a-x)}{a^2}$（0\u003cx\u003ca），其他为 0，X₁,X₂,…,Xₙ 是来自总体 X 的一个样本，求未知参数 a 的矩估计量。","answer":"â=3X̄","solution":"$\\mu_1=E(X)=\\int_0^a x\\cdot\\frac{2(a-x)}{a^2}dx=\\frac{2}{a^2}\\left(\\frac{a}{2}x^2-\\frac{1}{3}x^3\\right)\\Big|_0^a=\\frac{a}{3}$，故 a=3μ₁。\n用 A₁=X̄ 替代 μ₁，得 a 的矩估计量 â=3X̄。","kps":["moment"]},{"id":"2-S7","no":"七","type":"solution","stem":"设某种清漆的干燥时间总体服从正态分布 N(μ,σ²)，现取 9 个样品，测得结果为 x̄=6.0，s=0.5745（单位：小时），求 μ 的置信度为 0.95 的置信区间（小数点保留到四位）。","answer":"(5.6439, 6.3561)","solution":"μ 的 1-α 置信区间为 $\\left(\\bar{X}\\pm t_{\\alpha/2}(n-1)\\frac{S}{\\sqrt{n}}\\right)$。\nx̄=6.0，s=0.5745，n=9，α=0.05，查表 t₀.₀₂₅(8)=2.3060。\n$t_{\\alpha/2}(n-1)\\frac{S}{\\sqrt{n}}=2.3060\\times\\frac{0.5745}{\\sqrt{9}}=0.4416$。\n故 μ 的 95% 置信区间为 (6.0-0.4416, 6.0+0.4416)=(5.6439, 6.3561)。","kps":["ci_mean"]},{"id":"2-S8","no":"八","type":"solution","stem":"根据过去大量资料，某厂生产的灯泡使用寿命服从正态分布 N(1020,100²)。现从最近生产的一批灯泡中随机抽取 16 只，测得样本平均寿命为 1080 小时。试在 0.05 的显著性水平下判断这批灯泡的使用寿命是否有显著性提高？（α=0.05）","answer":"拒绝 H₀，可判断使用寿命有显著性提高（u=2.4\u003e1.645）","solution":"假设 H₀: μ≤μ₀=1020，H₁: μ\u003e1020；检验统计量 $U=\\frac{\\bar{X}-\\mu_0}{\\sigma/\\sqrt{n}}\\sim N(0,1)$。\n对给定显著性水平 α=0.05，拒绝域为 W={U\u003ez₀.₀₅}={U\u003e1.645}。\n由 x̄=1080，σ=100，n=16，得 $u=\\frac{1080-1020}{100/\\sqrt{16}}=\\frac{60}{25}=2.4\u003e1.645$。\n因为 u∈W，故拒绝 H₀，即在显著性水平 α=0.05 下可判断这批灯泡的使用寿命有显著性提高。","kps":["testing"]}]}]},{"id":"paper-3","title":"概率论与数理统计（3）","source":"复习卷2.pdf 第 5-7 页 / daan: 1 (2).png, 2 (2).png, 3 (2).png, 4 (2).png","sections":[{"id":"choice","title":"一、单项选择题","questions":[{"id":"3-1","no":1,"type":"choice","stem":"设 A, B, C 表示三个随机事件，则 A, B, C 中至少有一事件发生可表示为（　）","options":{"A":"ABC","B":"A∪B∪C","C":"A(B∪C)","D":"A∪BC"},"answer":"B","analysis":"“至少有一个发生”即三事件之并：A∪B∪C。","kps":["event_ops"]},{"id":"3-2","no":2,"type":"choice","stem":"随机变量 X 的概率密度函数 $f(x)=\\frac{3}{8}x^2$（0\u003cx\u003ck），其他为 0，则常数 k=（　）","options":{"A":"1","B":"-1","C":"2","D":"-2"},"answer":"C","analysis":"$\\int_0^k\\frac{3}{8}x^2\\,dx=\\frac{k^3}{8}=1$，故 $k=2$（k\u003e0）。","kps":["pdf"]},{"id":"3-3","no":3,"type":"choice","stem":"在装有 3 个黑球和 2 个白球的盒子中任取 2 球，恰好取到一黑一白的概率是（　）","options":{"A":"0.6","B":"0.4","C":"0.5","D":"0.3"},"answer":"A","analysis":"$\\frac{C(3,1)C(2,1)}{C(5,2)}=\\frac{6}{10}=0.6$。","kps":["classical"]},{"id":"3-4","no":4,"type":"choice","stem":"设随机变量 X 服从均匀分布 U(1,3)，则 Y=2X 服从（　）","options":{"A":"U(2,4)","B":"U(2,6)","C":"U(3,5)","D":"以上答案都不对"},"answer":"B","analysis":"均匀分布的线性变换仍均匀，区间端点 2×1=2，2×3=6。","kps":["transform"]},{"id":"3-5","no":5,"type":"choice","stem":"设 X₁, X₂, X₃ 是取自总体 X~N(μ,1) 的样本，则下列 μ 的估计量中哪个是无偏估计量（　）","options":{"A":"$\\hat{\\mu}_1=\\frac{1}{2}X_1-\\frac{1}{3}X_2+\\frac{1}{6}X_3$","B":"$\\hat{\\mu}_2=\\frac{1}{3}X_1+\\frac{2}{9}X_2-\\frac{4}{9}X_3$","C":"μ̂₃=$\\frac{1}{6}$X₁+$\\frac{1}{6}$X₂+$\\frac{2}{3}$X₃","D":"$\\hat{\\mu}_4=\\frac{1}{3}X_1+\\frac{2}{3}X_2+\\frac{1}{3}X_3$"},"answer":"C","analysis":"无偏要求系数和为 1：A 为 $\\frac{1}{2}-\\frac{1}{3}+\\frac{1}{6}=\\frac{1}{3}$，B 为 $\\frac{1}{3}+\\frac{2}{9}-\\frac{4}{9}=\\frac{1}{9}$，C 为 $\\frac{1}{6}+\\frac{1}{6}+\\frac{2}{3}=1$，D 为 $\\frac{1}{3}+\\frac{2}{3}+\\frac{1}{3}=\\frac{4}{3}$。","kps":["unbiased"]},{"id":"3-6","no":6,"type":"choice","stem":"设随机变量 X, Y 相互独立，且 X 服从参数为 3 的泊松分布，Y 服从正态分布 N(2,5)，则 D(2X-Y)=（　）","options":{"A":"17","B":"1","C":"11","D":"7"},"answer":"A","analysis":"D(2X-Y)=4D(X)+D(Y)=4×3+5=17。","kps":["expectation"]},{"id":"3-7","no":7,"type":"choice","stem":"若 X 服从正态分布 N(μ,σ²)，则 $\\frac{(X-\\mu)^2}{\\sigma^2}$ 服从（　）分布。","options":{"A":"F(1,1)","B":"χ²(1)","C":"t(1)","D":"N(0,1)"},"answer":"B","analysis":"$\\frac{X-\\mu}{\\sigma}\\sim N(0,1)$，其平方服从 $\\chi^2(1)$。","kps":["sampling_dist"]}]},{"id":"blank","title":"二、填空题","questions":[{"id":"3-B1","no":1,"type":"blank","stem":"设 P(A)=0.4，P(B)=0.3，P(B|A)=0.5，则 P(A|B)=____。","answer":"$\\frac{2}{3}$","analysis":"P(AB)=P(A)P(B|A)=0.2，$P(A|B)=\\frac{0.2}{0.3}=\\frac{2}{3}$。","kps":["conditional"]},{"id":"3-B2","no":2,"type":"blank","stem":"设 X~B(10,0.2)，则 E(X²)=____。","answer":"5.6","analysis":"E(X)=2，D(X)=1.6，E(X²)=D(X)+[E(X)]²=1.6+4=5.6。","kps":["expectation"]},{"id":"3-B3","no":3,"type":"blank","stem":"设 X, Y 为随机变量，已知 E(XY)=E(X)E(Y)，则 X, Y 的相关系数 $\\rho_{XY}$=____。","answer":"0","analysis":"E(XY)=E(X)E(Y) 说明 Cov(X,Y)=0，故 $\\rho_{XY}=0$（不相关）。","kps":["covariance"]},{"id":"3-B4","no":4,"type":"blank","stem":"从某种食品罐头中随机抽取 9 个，测得其维生素含量（mg）如下：16, 21, 20, 19, 23, 28, 15, 12, 17，这组样本观察值的样本均值 x̄=19，样本方差 s²=____。","answer":"22.5","analysis":"Σ(x-x̄)²=180，$s^2=\\frac{180}{9-1}=22.5$。","kps":["sample_stats"]},{"id":"3-B5","no":5,"type":"blank","stem":"设随机变量 X, Y 满足 D(X)=1，D(Y)=5，D(X-Y)=20，则 Cov(X,Y)=____。","answer":"-7","analysis":"D(X-Y)=D(X)+D(Y)-2Cov(X,Y)=6-2Cov=20，故 Cov(X,Y)=-7。","kps":["covariance"]},{"id":"3-B6","no":6,"type":"blank","stem":"设 X₁, X₂, …, Xₙ 是来自参数为 λ 的指数分布的样本，则 λ 的似然函数为____。","answer":"$L(\\lambda)=\\lambda^n e^{-\\lambda\\sum x_i}$","analysis":"指数分布密度 $f(x)=\\lambda e^{-\\lambda x}$（x\u003e0），故 $L(\\lambda)=\\prod\\lambda e^{-\\lambda x_i}=\\lambda^n e^{-\\lambda\\sum x_i}$。","kps":["mle"]}]},{"id":"solution","title":"三、解答题","questions":[{"id":"3-S3","no":"三","type":"solution","stem":"仓库中有十箱同样规格的产品，已知其中有三箱、三箱、四箱依次为甲、乙、丙厂生产的，且甲厂、乙厂、丙厂生产的这种产品的次品率依次为 $\\frac{1}{10}$, $\\frac{1}{15}$, $\\frac{1}{20}$。从这十箱产品中任取一件产品，(1) 求取得次品的概率；(2) 如果已知取得的产品是次品，问是乙厂生产的概率有多大？","answer":"(1) 0.07；(2) $\\frac{2}{7}$≈0.2857","solution":"设 A 表示“抽取的产品是次品”，B₁, B₂, B₃ 分别表示产品由甲厂、乙厂、丙厂生产，P(B₁)=P(B₂)=0.3，P(B₃)=0.4。\n(1) 由全概率公式：$P(A)=0.3\\times\\frac{1}{10}+0.3\\times\\frac{1}{15}+0.4\\times\\frac{1}{20}=0.03+0.02+0.02=0.07$。\n(2) 由贝叶斯公式：$P(B_2|A)=\\frac{P(B_2)P(A|B_2)}{P(A)}=\\frac{0.3\\times\\frac{1}{15}}{0.07}=\\frac{0.02}{0.07}=\\frac{2}{7}\\approx0.2857$。","kps":["conditional"]},{"id":"3-S4","no":"四","type":"solution","stem":"设二维随机变量 (X,Y) 的联合概率密度为 f(x,y)=4x（0\u003cx\u003c1，0\u003cy\u003cx²），其他为 0。(1) 求边缘概率密度 $f_X(x)$ 和 $f_Y(y)$；(2) 判断 X 与 Y 是否相互独立并给出理由。","answer":"$f_X(x)=4x^3\\ (0\u003cx\u003c1)$；$f_Y(y)=2(1-y)\\ (0\u003cy\u003c1)$；X 与 Y 不相互独立","solution":"(1) 0\u003cx\u003c1 时，$f_X(x)=\\int_0^{x^2} 4x\\,dy=4x^3$；其他为 0。\n0\u003cy\u003c1 时，$f_Y(y)=\\int_{\\sqrt{y}}^{1} 4x\\,dx=2(1-y)$；其他为 0。\n(2) 在 0\u003cx\u003c1，0\u003cy\u003c1 时，$f_X(x)f_Y(y)=4x^3\\cdot 2(1-y)\\neq f(x,y)$，故 X, Y 不相互独立。","kps":["joint"]},{"id":"3-S5","no":"五","type":"solution","stem":"设各零件的重量都是随机变量，它们相互独立，且服从相同的分布，其数学期望为 0.5kg，标准差为 0.1kg，试用中心极限定理求 5000 只零件的总重量超过 2510kg 的概率。","answer":"≈0.0787","solution":"设 Xᵢ 为第 i 只零件的重量，E(Xᵢ)=0.5，D(Xᵢ)=0.01，i=1,2,…,5000。\n设 X=ΣXᵢ 为总重量，则 E(X)=5000×0.5=2500，D(X)=5000×0.1²=50。\n由中心极限定理，$\\frac{X-2500}{\\sqrt{50}}$ 近似服从 N(0,1)。\n$P\\{X\\geq 2510\\}\\approx1-\\Phi\\left(\\frac{2510-2500}{\\sqrt{50}}\\right)=1-\\Phi(1.414)=1-0.9213=0.0787$。","kps":["clt"]},{"id":"3-S6","no":"六","type":"solution","stem":"设随机变量 x 的概率密度为 $f(x)=\\theta x^{\\theta-1}$（0\u003cx\u003c1），其他为 0，其中 θ (θ\u003e1) 为未知参数，求 θ 的矩估计量。","answer":"$\\hat{\\theta}=\\frac{\\bar{X}}{1-\\bar{X}}$","solution":"$E(X)=\\int_0^1 x\\cdot\\theta x^{\\theta-1}dx=\\frac{\\theta}{\\theta+1}$。\n用 X̄ 替代 E(X)，由 $\\bar{X}=\\frac{\\theta}{\\theta+1}$ 解得 $\\theta=\\frac{\\bar{X}}{1-\\bar{X}}$，故 θ 的矩估计量为 $\\hat{\\theta}=\\frac{\\bar{X}}{1-\\bar{X}}$。","kps":["moment"]},{"id":"3-S7","no":"七","type":"solution","stem":"假设轮胎的寿命服从正态分布。为估计某种轮胎的平均寿命，现随机地抽 12 只轮胎试用，测得它们的寿命（单位：万公里）如下：4.68 4.85 4.32 4.85 4.61 5.02 5.20 4.60 4.58 4.72 4.38 4.70。试求平均寿命的 95% 置信区间。","answer":"(4.5516, 4.8668)","solution":"μ 的 1-α 置信区间为 $\\left(\\bar{X}\\pm t_{\\alpha/2}(n-1)\\frac{S}{\\sqrt{n}}\\right)$。\nx̄=4.7092，s=0.2480，n=12，α=0.05，查表 t₀.₀₂₅(11)=2.2010。\n$t_{\\alpha/2}(n-1)\\frac{S}{\\sqrt{n}}=2.2010\\times\\frac{0.2480}{\\sqrt{12}}=0.1576$。\n故 μ 的 95% 置信区间为 (4.5516, 4.8668)。","kps":["ci_mean"]},{"id":"3-S8","no":"八","type":"solution","stem":"有一批枪弹，出厂时其初速度 v~N(950,100)（单位：m/s），经过较长时间的储存，取 9 发进行测试，测得样本平均值 v̄=928m/s，据经验，枪弹经储存后其初速度仍服从正态分布，且标准差保持不变，问是否可以认为这批枪弹的初速度有显著降低？（取 α=0.05）","answer":"拒绝 H₀，可认为初速度有显著降低（u=-6.6\u003c-1.645）","solution":"因为 v̄=928\u003c950，故设原假设 H₀: μ≥950，H₁: μ\u003c950。\n检验统计量 $U=\\frac{\\bar{X}-\\mu_0}{\\sigma/\\sqrt{n}}$，拒绝域 $W=\\{U\\leq-z_{\\alpha}\\}$，$z_{0.05}=1.645$，$W=\\{U\\leq-1.645\\}$。\n$u=\\frac{928-950}{100/\\sqrt{9}}=\\frac{-22}{33.33}=-6.6\u003c-1.645$，因为 u∈W，故拒绝 H₀。\n即在显著性水平 α=0.05 下，可以认为这批枪弹的初速度有显著降低。","kps":["testing"]}]}]},{"id":"paper-4","title":"概率论与数理统计（4）","source":"复习卷2.pdf 第 9-11 页 / daan: 1 (3).png, 2 (3).png, 3 (3).png, 4 (3).png","sections":[{"id":"choice","title":"一、单项选择题","questions":[{"id":"4-1","no":1,"type":"choice","stem":"设 A, B 为随机事件，P(B)\u003e0，P(A|B)=1，则必有（　）","options":{"A":"P(A∪B)=P(A)","B":"A⊃B","C":"P(A)=P(B)","D":"P(AB)=P(A)"},"answer":"A","analysis":"P(A|B)=1 得 P(AB)=P(B)，即 B 几乎含于 A，故 A∪B 与 A 只差零概率集，P(A∪B)=P(A)。","kps":["event_ops"]},{"id":"4-2","no":2,"type":"choice","stem":"设离散型随机变量 X 的分布律为 $P\\{X=k\\}=5A\\left(\\frac{1}{2}\\right)^k$（k=1,2,…），则 A=（　）","options":{"A":"$\\frac{4}{5}$","B":"$\\frac{3}{5}$","C":"$\\frac{1}{5}$","D":"$\\frac{2}{5}$"},"answer":"C","analysis":"$\\sum_{k\\geq1}5A\\left(\\frac{1}{2}\\right)^k=5A\\cdot1=5A=1$，故 $A=\\frac{1}{5}$。","kps":["pdf"]},{"id":"4-3","no":3,"type":"choice","stem":"将两封信随机地投入四个邮筒中，则未向前面两个邮筒投信的概率为（　）","options":{"A":"$\\frac{C(1,2)}{C(2,4)}$","B":"$\\frac{2^2}{4^2}$","C":"$\\frac{2!}{P(2,4)}$","D":"$\\frac{2!}{4!}$"},"answer":"B","analysis":"每封信有 4 种投法，共 4² 种等可能；不投前两个邮筒时每封只能在后两个中选择，共 2² 种，故概率 $\\frac{2^2}{4^2}$。","kps":["classical"]},{"id":"4-4","no":4,"type":"choice","stem":"设随机变量 X 的概率密度为 $f(x)=5e^{-5x}$（x\u003e0），其他为 0，则 Y=2X 的概率密度为（　）","options":{"A":"$f_Y(y)=10e^{-10y}$（y\u003e0）","B":"$f_Y(y)=5e^{-10y}$（y\u003e0）","C":"$f_Y(y)=5e^{-\\frac{5}{2}y}$（y\u003e0）","D":"$f_Y(y)=\\frac{5}{2}e^{-\\frac{5}{2}y}$（y\u003e0）"},"answer":"D","analysis":"$f_Y(y)=\\frac{1}{2}f\\left(\\frac{y}{2}\\right)=\\frac{1}{2}\\cdot 5e^{-\\frac{5y}{2}}=\\frac{5}{2}e^{-\\frac{5}{2}y}$，y\u003e0。","kps":["transform"]},{"id":"4-5","no":5,"type":"choice","stem":"设 X₁, X₂ 是来自总体 X 的一个简单随机样本，则最有效的无偏估计是（　）","options":{"A":"μ̂=$\\frac{1}{2}$X₁+$\\frac{1}{2}$X₂","B":"μ̂=$\\frac{1}{3}$X₁+$\\frac{2}{3}$X₂","C":"μ̂=$\\frac{1}{4}$X₁+$\\frac{3}{4}$X₂","D":"μ̂=$\\frac{2}{5}$X₁+$\\frac{3}{5}$X₂"},"answer":"A","analysis":"各估计量方差依次为 ($\\frac{1}{4}$+$\\frac{1}{4}$)D=0.5D，($\\frac{1}{9}$+$\\frac{4}{9}$)D≈0.556D，($\\frac{1}{16}$+$\\frac{9}{16}$)D=0.625D，($\\frac{4}{25}$+$\\frac{9}{25}$)D=0.52D，A 最小故最有效。","kps":["unbiased"]},{"id":"4-6","no":6,"type":"choice","stem":"设 (X₁,X₂,…,Xₙ) 为总体 N(1,2²) 的一个样本，X̄ 为样本均值，则下列结论中正确的是（　）","options":{"A":"$\\frac{\\bar{X}-1}{2/\\sqrt{n}}\\sim t(n)$","B":"$\\frac{1}{4}$Σ(Xᵢ-1)²~F(n,1)","C":"$\\frac{\\bar{X}-1}{\\sqrt{2}/\\sqrt{n}}\\sim N(0,1)$","D":"$\\frac{1}{4}$Σ(Xᵢ-1)²~χ²(n)"},"answer":"D","analysis":"$\\frac{X_i-1}{2}\\sim N(0,1)$ 且相互独立，故 $\\sum\\left(\\frac{X_i-1}{2}\\right)^2=\\frac{1}{4}\\sum(X_i-1)^2\\sim\\chi^2(n)$。","kps":["sampling_dist"]}]},{"id":"blank","title":"二、填空题","questions":[{"id":"4-B1","no":1,"type":"blank","stem":"一射手对同一目标独立地进行四次射击，若至少命中一次的概率为 $\\frac{80}{81}$，则该射手的命中率为____。","answer":"$\\frac{2}{3}$","analysis":"1-(1-p)⁴=$\\frac{80}{81}$，得 (1-p)⁴=$\\frac{1}{81}$，1-p=$\\frac{1}{3}$，p=$\\frac{2}{3}$。","kps":["independence"]},{"id":"4-B2","no":2,"type":"blank","stem":"设随机变量 X 的分布律如右表（X=-1,0,1,2 的概率依次为 0.2,0.3,0.1,0.4），F(x) 是 X 的分布函数，则 F(1.5)=____。","answer":"0.6","analysis":"F(1.5)=P{X≤1.5}=0.2+0.3+0.1=0.6。","kps":["pdf"]},{"id":"4-B3","no":3,"type":"blank","stem":"设 D(X)=25，D(Y)=16，$\\rho_{xy}$=0.4，则 D(X+Y)=____。","answer":"57","analysis":"Cov=ρ√(D(X)D(Y))=0.4×5×4=8，D(X+Y)=25+16+2×8=57。","kps":["covariance"]},{"id":"4-B4","no":4,"type":"blank","stem":"设随机变量 X 在区间 (2,8) 上服从均匀分布，则 E(X²)=____。","answer":"28","analysis":"$E(X)=5$，$D(X)=\\frac{6^2}{12}=3$，$E(X^2)=3+25=28$。","kps":["expectation"]},{"id":"4-B5","no":5,"type":"blank","stem":"设随机变量 X 与 Y 相互独立，且 X 取 -1,1 的概率各为 0.5，Y 取 -1,1 的概率各为 0.5，则 P(X=Y)=____。","answer":"0.5","analysis":"P(X=Y)=P(X=-1,Y=-1)+P(X=1,Y=1)=0.25+0.25=0.5。","kps":["independence"]},{"id":"4-B6","no":6,"type":"blank","stem":"设 T 服从自由度为 n 的 t 分布，若 P{|T|\u003eλ}=α，则 P{T\u003c-λ}=____。","answer":"$\\frac{\\alpha}{2}$","analysis":"t 分布关于 0 对称，$P\\{T\u003c-\\lambda\\}=P\\{T\u003e\\lambda\\}=\\frac{\\alpha}{2}$。","kps":["sampling_dist"]},{"id":"4-B7","no":7,"type":"blank","stem":"设容量 n=10 的样本的观察值为 8, 7, 6, 9, 8, 7, 5, 9, 6, 5，则总体期望的矩估计值为____，总体方差的矩估计为____。","answer":"7；2","analysis":"$\\bar{x}=\\frac{8+7+6+9+8+7+5+9+6+5}{10}=7$；总体方差的矩估计用 $\\frac{1}{n}\\sum(x_i-\\bar{x})^2=\\frac{20}{10}=2$。","kps":["moment"]}]},{"id":"solution","title":"三、解答题","questions":[{"id":"4-S3","no":"三","type":"solution","stem":"某人外出可以乘坐飞机、火车、轮船、汽车四种交通工具，其概率分别为 5%、15%、30%、50%，乘坐这几种交通工具能如期到达的概率依次为 100%、70%、60%、90%。求：(1) 他如期到达的概率；(2) 已知该人如期到达，求他是乘坐火车的概率（保留到小数点后四位）。","answer":"(1) 0.785；(2) $\\frac{21}{157}$≈0.1338","solution":"设 A₁, A₂, A₃, A₄ 分别表示乘飞机、火车、轮船、汽车，B 表示如期到达。\n(1) $P(B)=0.05\\times1+0.15\\times0.7+0.3\\times0.6+0.5\\times0.9=0.05+0.105+0.18+0.45=0.785$。\n(2) $P(A_2|B)=\\frac{P(A_2)P(B|A_2)}{P(B)}=\\frac{0.15\\times0.7}{0.785}=\\frac{0.105}{0.785}=\\frac{21}{157}\\approx0.1338$。","kps":["conditional"]},{"id":"4-S4","no":"四","type":"solution","stem":"设二维连续型随机变量 (X,Y) 的概率密度函数为 f(x,y)=ax²y（(x,y)∈G），其他为 0，其中 G={(x,y)|0\u003cx\u003c1, 0\u003cy\u003cx}。(1) 求 a 的值；(2) 求关于 X, Y 的边缘概率密度 $f_X(x)$, $f_Y(y)$，并由此判断 X 与 Y 是否相互独立？","answer":"a=10；$f_X(x)=5x^4$（0\u003cx\u003c1）；$f_Y(y)=\\frac{10}{3}y(1-y^3)$（0\u003cy\u003c1）；X 与 Y 不独立","solution":"(1) $\\int_0^1dx\\int_0^x ax^2y\\,dy=\\int_0^1\\frac{a}{2}x^4dx=\\frac{a}{10}=1$，故 $a=10$。\n(2) $x\\in(0,1)$ 时，$f_X(x)=\\int_0^x 10x^2y\\,dy=5x^4$；\n $y\\in(0,1)$ 时，$f_Y(y)=\\int_y^1 10x^2y\\,dx=\\frac{10}{3}y(1-y^3)$。\n当 $x\\in(0,1)$，$y\\in(0,1)$ 时，$f_X(x)f_Y(y)=5x^4\\cdot\\frac{10}{3}y(1-y^3)\\neq f(x,y)$，故 X, Y 不相互独立。","kps":["joint"]},{"id":"4-S5","no":"五","type":"solution","stem":"一个系统是由 50 个相互独立起作用的部件组成，每个部件正常工作的概率为 0.9，且必须至少由 80% 的部件正常工作，系统才能正常工作。试用中心极限定理计算系统正常工作的概率。","answer":"≈0.9909","solution":"设 X 为正常工作的部件数，则 X~B(50,0.9)。\nE(X)=50×0.9=45，D(X)=50×0.9×0.1=4.5。\n由中心极限定理，$\\frac{X-45}{\\sqrt{4.5}}$ 近似服从 N(0,1)。\n所求概率：$P\\{X\\geq40\\}=P\\left\\{\\frac{X-45}{\\sqrt{4.5}}\\geq\\frac{40-45}{\\sqrt{4.5}}\\right\\}\\approx1-\\Phi(-2.36)=\\Phi(2.36)=0.9909$。","kps":["clt"]},{"id":"4-S6","no":"六","type":"solution","stem":"设总体 X 的概率密度函数是 $f(x)=2\\lambda xe^{-\\lambda x^2}$（x\u003e0），其他为 0，λ\u003e0 为未知参数，X₁,X₂,…,Xₙ 是一组样本值，求参数 λ 的最大似然估计。","answer":"$\\hat{\\lambda}=\\frac{n}{\\sum x_i^2}$","solution":"$L(\\lambda)=\\prod 2\\lambda x_i e^{-\\lambda x_i^2}=\\left(2^n\\lambda^n e^{-\\lambda\\sum x_i^2}\\right)\\prod x_i$。\n$\\ln L(\\lambda)=n\\ln(2\\lambda)+\\sum\\ln x_i-\\lambda\\sum x_i^2$。\n令 $\\frac{d\\ln L}{d\\lambda}=\\frac{n}{\\lambda}-\\sum x_i^2=0$，解得 $\\lambda=\\frac{n}{\\sum x_i^2}$，故 λ 的极大似然估计量为 $\\hat{\\lambda}=\\frac{n}{\\sum X_i^2}$。","kps":["mle"]},{"id":"4-S7","no":"七","type":"solution","stem":"设某校女生的身高服从正态分布，今从该校某班中随机抽取 9 名女生，测得数据经计算如下：x̄=162.67cm，s=4.20cm。分别求该校女生平均身高 μ 与身高方差 σ² 的置信度为 0.95 的置信区间。","answer":"μ: (159.4416, 165.8984)；σ²: (8.0481, 64.7429)","solution":"(1) σ² 未知时，μ 的 1-α 置信区间为 $\\left(\\bar{X}\\pm t_{\\alpha/2}(n-1)\\frac{S}{\\sqrt{n}}\\right)$。\nx̄=162.67，s=4.20，n=9，α=0.05，查表 t₀.₀₂₅(8)=2.3060。\n$t_{\\alpha/2}(n-1)\\frac{S}{\\sqrt{n}}=2.3060\\times\\frac{4.2}{\\sqrt{9}}=3.2284$。\n故 μ 的 95% 置信区间为 (159.4416, 165.8984)。\n(2) μ 未知时，σ² 的 1-α 置信区间为 $\\left(\\frac{(n-1)S^2}{\\chi^2_{\\alpha/2}(n-1)},\\ \\frac{(n-1)S^2}{\\chi^2_{1-\\alpha/2}(n-1)}\\right)$，\n$\\chi^2_{0.025}(8)=17.5345$，$\\chi^2_{0.975}(8)=2.1797$。\n故 σ² 的 95% 置信区间为 (8.0481, 64.7429)。","kps":["ci_mean","ci_var"]},{"id":"4-S8","no":"八","type":"solution","stem":"一位校长在报上看到一则报道：“本市初中生平均每周看电视 8 小时”，该校长认为本校学生看电视的时间明显小于该数字。为此随机调查了 16 名学生，得知每周看电视的平均时间为 6.5 小时，样本标准差为 2 小时。假定学生每周看电视的时间服从正态分布，根据调查结果，在 α=0.05 水平下能否支持该校长的看法？","answer":"拒绝 H₀，可以支持该校长的看法（t=-3\u003c-1.7531）","solution":"原假设 H₀: μ≥8，H₁: μ\u003c8。\n检验统计量 $T=\\frac{\\bar{X}-\\mu_0}{S/\\sqrt{n}}$，拒绝域 $W=\\{T\\leq-t_{\\alpha}(n-1)\\}$。\n$t_{0.05}(15)=1.7531$，$W=\\{T\\leq-1.7531\\}$。\n$t=\\frac{6.5-8}{2/\\sqrt{16}}=-\\frac{1.5}{0.5}=-3\u003c-1.7531$。\n因为 t∈W，故拒绝 H₀，即在显著性水平 α=0.05 下可以支持该校长的看法。","kps":["testing"]}]}]},{"id":"paper-5","title":"概率论与数理统计（5）","source":"复习卷2.pdf 第 13-15 页 / daan: 1 (4).png, 2 (4).png, 3 (4).png, 4 (4).png","sections":[{"id":"choice","title":"一、单项选择题","questions":[{"id":"5-1","no":1,"type":"choice","stem":"如果 P(AB̄)=0，则（　）","options":{"A":"A 与 B 相互独立","B":"Ā 与 B̄ 不相容","C":"P(AB)=P(A)","D":"P(AB)=P(B)"},"answer":"C","analysis":"P(A)=P(AB)+P(AB̄)=P(AB)，即 A 几乎含于 B。","kps":["event_ops"]},{"id":"5-2","no":2,"type":"choice","stem":"设随机变量 X~U(0,4)，则 P{1\u003cX\u003c2}=（　）","options":{"A":"$\\frac{1}{4}$","B":"$\\frac{2}{3}$","C":"$\\frac{1}{2}$","D":"1"},"answer":"A","analysis":"区间长度 4，所求长度 1，概率 $\\frac{1}{4}$。","kps":["common_dist"]},{"id":"5-3","no":3,"type":"choice","stem":"在一个装有 5 个白球、3 个红球的盒子中依次不放回地抽取两个球，则取到一红一白的概率为（　）","options":{"A":"$\\frac{15}{56}$","B":"$\\frac{15}{28}$","C":"$\\frac{5}{14}$","D":"$\\frac{5}{28}$"},"answer":"B","analysis":"2×$\\frac{5}{8}$×$\\frac{3}{7}$=$\\frac{30}{56}$=$\\frac{15}{28}$（先白后红与先红后白各 $\\frac{15}{56}$）。","kps":["classical"]},{"id":"5-4","no":4,"type":"choice","stem":"设随机变量 X 的概率密度函数为 $f(x)=\\frac{1}{k(1+x^2)}$，则 k=（　）","options":{"A":"$k=\\frac{1}{\\pi^2}$","B":"k=π²","C":"$k=\\frac{1}{\\pi}$","D":"k=π"},"answer":"D","analysis":"$\\int_{-\\infty}^{+\\infty}\\frac{dx}{k(1+x^2)}=\\frac{\\pi}{k}=1$，故 $k=\\pi$。","kps":["pdf"]},{"id":"5-5","no":5,"type":"choice","stem":"设总体 X 服从均值为 3 的指数分布，$\\bar{X}=\\frac{1}{n}\\sum X_i$ 为样本均值，则 D(X̄)=（　）","options":{"A":"$\\frac{9}{n}$","B":"$\\frac{1}{9n}$","C":"$\\frac{3}{n}$","D":"$\\frac{1}{3n}$"},"answer":"A","analysis":"指数分布均值 3 即 $\\frac{1}{\\lambda}=3$，$D(X)=\\frac{1}{\\lambda^2}=9$，故 $D(\\bar{X})=\\frac{9}{n}$。","kps":["sample_stats"]},{"id":"5-6","no":6,"type":"choice","stem":"设 X₁, X₂, X₃, X₄ 为正态总体 N(μ,σ²) 的样本，其中 μ 为已知参数，σ² 未知，则下列随机变量中不能作为统计量的是（　）","options":{"A":"X̄=$\\frac{1}{4}$ΣXᵢ","B":"X₁+X₄-2μ","C":"$\\frac{1}{\\sigma^2}\\sum(X_i-\\bar{X})^2$","D":"S²=$\\frac{1}{3}$Σ(Xᵢ-X̄)²"},"answer":"C","analysis":"统计量不能含未知参数，C 中含未知的 σ²，故不是统计量。","kps":["sample_stats"]},{"id":"5-7","no":7,"type":"choice","stem":"设 X₁, X₂, …, Xₙ 是取自 X~N(μ,σ²) 的样本，X̄ 与 S 分别为样本均值与标准差，则服从 χ²(n-1) 分布的随机变量为（　）","options":{"A":"$\\frac{1}{\\sigma^2}\\sum(X_i-\\mu)^2$","B":"S²","C":"$\\frac{(n-1)\\bar{X}^2}{\\sigma^2}$","D":"$\\frac{(n-1)S^2}{\\sigma^2}$"},"answer":"D","analysis":"$\\frac{(n-1)S^2}{\\sigma^2}\\sim\\chi^2(n-1)$；A 服从 $\\chi^2(n)$（μ 已知时）。","kps":["sampling_dist"]}]},{"id":"blank","title":"二、填空题","questions":[{"id":"5-B1","no":1,"type":"blank","stem":"已知一个家庭中有三个小孩，假设一个小孩是男孩或女孩是等可能的，则至少有一个男孩的概率为____。","answer":"$\\frac{7}{8}$","analysis":"1-P(全为女孩)=1-$\\frac{1}{2}$³=$\\frac{7}{8}$。","kps":["independence"]},{"id":"5-B2","no":2,"type":"blank","stem":"设 A, B 为随机事件，已知 P(A)=0.7，P(B)=0.5，P(A-B)=0.3，则 P(AB)=____，P(B-A)=____。","answer":"0.4；0.1","analysis":"P(AB)=P(A)-P(A-B)=0.7-0.3=0.4；P(B-A)=P(B)-P(AB)=0.5-0.4=0.1。","kps":["event_ops"]},{"id":"5-B3","no":3,"type":"blank","stem":"设随机变量 X 的分布律为 X=-2,0,2 的概率依次为 0.4,0.3,0.3，则 P(X²=4)=____。","answer":"0.7","analysis":"X²=4 对应 X=±2，P=0.4+0.3=0.7。","kps":["pdf"]},{"id":"5-B4","no":4,"type":"blank","stem":"设随机变量 X 服从 N(4,5) 的正态分布，则 E(X²-1)=____。","answer":"20","analysis":"E(X²)=D(X)+[E(X)]²=5+16=21，E(X²-1)=20。","kps":["expectation"]},{"id":"5-B5","no":5,"type":"blank","stem":"设随机变量 D(X)=16，D(Y)=25，$\\rho_{xy}$=0.2，则 D(X-2Y)=____。","answer":"100","analysis":"Cov=0.2×4×5=4，D(X-2Y)=16+4×25-2×2×4=16+100-16=100。","kps":["covariance"]},{"id":"5-B6","no":6,"type":"blank","stem":"设 X₁, X₂, X₃ 是来自正态总体 N(μ,σ²) 的样本，若 Y=$\\frac{1}{3}$X₁+cX₂+$\\frac{1}{4}$X₃ 为 μ 的无偏估计，则 c=____。","answer":"$\\frac{5}{12}$","analysis":"系数和为 1：$\\frac{1}{3}$+c+$\\frac{1}{4}$=1，得 c=$\\frac{5}{12}$。","kps":["unbiased"]},{"id":"5-B7","no":7,"type":"blank","stem":"设 X₁, X₂, …, Xₙ 是取自均匀分布 U(-θ,θ) 的样本，其中 θ 为未知参数，则关于 θ 的似然函数为____。","answer":"$\\left(\\frac{1}{2\\theta}\\right)^n$","analysis":"密度在 $(-\\theta,\\theta)$ 上为 $\\frac{1}{2\\theta}$，故 $L(\\theta)=\\left(\\frac{1}{2\\theta}\\right)^n$（当所有样本落在区间内）。","kps":["mle"]}]},{"id":"solution","title":"三、解答题","questions":[{"id":"5-S3","no":"三","type":"solution","stem":"假设男女两性人口之比为 51:49。又设男人色盲率为 2%，女人色盲率为 0.25%。现随机抽查一人，则 (1) 此人是色盲的概率是多少？(2) 若此人是色盲，则此人为男人的概率是多少？（计算结果保留到小数点后四位）","answer":"(1) 0.0114；(2) 0.8928","solution":"设 A 表示此人是色盲，B 表示此人是男人，P(B)=0.51，P(B̄)=0.49，P(A|B)=0.02，P(A|B̄)=0.0025。\n(1) P(A)=P(B)P(A|B)+P(B̄)P(A|B̄)=0.51×0.02+0.49×0.0025=0.0114。\n(2) $P(B|A)=\\frac{P(B)P(A|B)}{P(A)}=\\frac{0.51\\times0.02}{0.0114}=\\frac{0.0102}{0.0114}\\approx0.8928$。","kps":["conditional"]},{"id":"5-S4","no":"四","type":"solution","stem":"设二维随机变量 (X,Y) 的概率密度为 $f(x,y)=\\frac{1}{2}e^{-y}$（0≤x≤2，y\u003e0），其他为 0。求：(1) 关于 X 和关于 Y 的边缘概率密度 $f_X(x)$, $f_Y(y)$；(2) 判断 X 和 Y 是否相互独立。","answer":"$f_X(x)=\\frac{1}{2}$（0≤x≤2）；$f_Y(y)=e^{-y}$（y\u003e0）；X 与 Y 相互独立","solution":"当 $x\u003c0$ 或 $x\u003e2$ 时 $f_X(x)=0$；当 $x\\in[0,2]$ 时，$f_X(x)=\\int_0^{+\\infty}\\frac{1}{2}e^{-y}dy=\\frac{1}{2}$。\n当 $y\\leq0$ 时 $f_Y(y)=0$；当 $y\u003e0$ 时，$f_Y(y)=\\int_0^2\\frac{1}{2}e^{-y}dx=e^{-y}$。\n因为对任意 $x,y$ 都有 $f_X(x)f_Y(y)=f(x,y)$，故 X, Y 相互独立。","kps":["joint"]},{"id":"5-S5","no":"五","type":"solution","stem":"一保险公司有 10000 个汽车投保人，每个投保人索赔金额的数学期望为 280 美元，标准差为 800 美元，试用中心极限定理求索赔总金额超过 2700000 美元的概率。","answer":"≈0.8944","solution":"设 Xᵢ 为第 i 人索赔金额，i=1,…,10000，E(Xᵢ)=280，D(Xᵢ)=800²。\n设 X=ΣXᵢ，则 E(X)=10000×280=2800000，D(X)=10000×800²。\n由中心极限定理，$\\frac{X-2800000}{80000}$ 近似服从 N(0,1)。\n$P\\{X\u003e2700000\\}=P\\left\\{\\frac{X-2800000}{80000}\u003e\\frac{2700000-2800000}{80000}\\right\\}\\approx1-\\Phi(-1.25)=\\Phi(1.25)=0.8944$。","kps":["clt"]},{"id":"5-S6","no":"六","type":"solution","stem":"设总体 X 的概率密度为 $f(x)=\\theta c^{\\theta}\\cdot x^{-(\\theta+1)}$（x\u003ec），其他为 0，其中 θ\u003e1 是未知参数。求参数 θ 的矩估计量。","answer":"$\\hat{\\theta}=\\frac{\\bar{X}}{\\bar{X}-c}$","solution":"$E(X)=\\int_c^{+\\infty} x\\cdot\\theta c^{\\theta}x^{-(\\theta+1)}dx=\\theta c^{\\theta}\\cdot\\int_c^{+\\infty}x^{-\\theta}dx=\\theta c^{\\theta}\\cdot\\frac{c^{1-\\theta}}{\\theta-1}=\\frac{\\theta c}{\\theta-1}$。\n令 $\\bar{X}=E(X)$，即 $\\bar{X}=\\frac{\\theta c}{\\theta-1}$，解得 θ 的矩估计量为 $\\hat{\\theta}=\\frac{\\bar{X}}{\\bar{X}-c}$。","kps":["moment"]},{"id":"5-S7","no":"七","type":"solution","stem":"随机地取某种炮弹 9 发做试验，得炮口速度的样本均值 x̄=1200 米/秒，样本的标准差 s=11 米/秒。设炮口速度服从 N(μ,σ²)。分别求出这种炮弹的炮口速度的均值 μ 和方差 σ² 的置信度为 99% 的置信区间。","answer":"μ: (1187.7005, 1212.3031)；σ²: (44.0922, 720.2381)","solution":"(1) σ² 未知时 μ 的 1-α 置信区间为 $\\left(\\bar{X}\\pm t_{\\alpha/2}(n-1)\\frac{S}{\\sqrt{n}}\\right)$。\nx̄=1200，s=11，n=9，α=0.01，查表 t₀.₀₀₅(8)=3.3554。\n$t_{\\alpha/2}(n-1)\\frac{S}{\\sqrt{n}}=3.3554\\times\\frac{11}{\\sqrt{9}}=12.3031$，故 μ 的 99% 置信区间为 (1187.7005, 1212.3031)。\n(2) μ 未知时 σ² 的置信区间为 $\\left(\\frac{(n-1)S^2}{\\chi^2_{\\alpha/2}(n-1)},\\ \\frac{(n-1)S^2}{\\chi^2_{1-\\alpha/2}(n-1)}\\right)$，\n$\\chi^2_{0.005}(8)=21.954$，$\\chi^2_{0.995}(8)=1.344$，故 σ² 的 99% 置信区间为 (44.0922, 720.2381)。","kps":["ci_mean","ci_var"]},{"id":"5-S8","no":"八","type":"solution","stem":"按规定，100g 罐头番茄汁中的平均维生素 C 含量不得少于 21mg/g。现从工厂的产品中抽取 11 个罐头，其 100g 番茄汁中，测得维生素 C 含量（mg/g）记录如下：16 25 21 20 23 21 19 15 13 23 17。设维生素 C 含量服从正态分布 N(μ,σ²)，μ,σ² 均未知，问这批罐头是否符合要求（取显著性水平 α=0.05）。","answer":"接受 H₀，认为这批罐头符合要求（t=-1.4505\u003e-1.8125）","solution":"因为 x̄=19.36\u003c21，故设原假设 H₀: μ≥21，备择假设 H₁: μ\u003c21。\n检验统计量 $T=\\frac{\\bar{X}-\\mu_0}{S/\\sqrt{n}}$，拒绝域 $W=\\{T\\leq-t_{\\alpha}(n-1)\\}$。\n$t_{0.05}(10)=1.8125$，$W=\\{T\\leq-1.8125\\}$。\n$t=\\frac{19.36-21}{3.75/\\sqrt{11}}=-\\frac{1.64}{1.1307}\\approx-1.4505\u003e-1.8125$，即 $t\\notin W$。\n故接受 H₀，即在显著性水平 α=0.05 下认为这批罐头符合要求。","kps":["testing"]}]}]},{"id":"paper-6","title":"概率论与数理统计（6）","source":"复习卷2.pdf 第 17-19 页 / daan: 1 (5).png, 2 (5).png, 3 (5).png, 4 (5).png","sections":[{"id":"choice","title":"一、单项选择题","questions":[{"id":"6-1","no":1,"type":"choice","stem":"设样本空间为 S，事件 A 与 B 满足下列关系中的哪一个，则称它们是相互对立的（　）","options":{"A":"AB=Φ","B":"A∪B=S","C":"AB=Φ 且 A∪B=S","D":"以上都不是"},"answer":"C","analysis":"对立事件要求互不相容（AB=Φ）且构成完备事件组（A∪B=S）。","kps":["event_ops"]},{"id":"6-2","no":2,"type":"choice","stem":"甲、乙、丙三人独立地破译一份密码，他们每人译出此密码的概率都是 0.25，则密码能被译出的概率为（　）","options":{"A":"$\\frac{1}{4}$","B":"$\\frac{1}{64}$","C":"$\\frac{63}{64}$","D":"$\\frac{37}{64}$"},"answer":"D","analysis":"1-(1-0.25)³=1-$\\frac{3}{4}$³=1-$\\frac{27}{64}$=$\\frac{37}{64}$。","kps":["independence"]},{"id":"6-3","no":3,"type":"choice","stem":"设 X~N(2,4)，则 X 的概率密度函数为（　）","options":{"A":"$\\frac{1}{2\\pi}e^{-\\frac{(x-2)^2}{2\\sqrt{2}}}$，x∈(-∞,+∞)","B":"$\\frac{1}{2\\sqrt{2\\pi}}e^{-\\frac{(x-2)^2}{8}}$，x∈(-∞,+∞)","C":"$\\frac{1}{2\\sqrt{2\\pi}}e^{-\\frac{(x-2)^2}{4}}$，x∈(-∞,+∞)","D":"$\\frac{1}{2\\sqrt{\\pi}}e^{-\\frac{(x-2)^2}{4}}$，x∈(-∞,+∞)"},"answer":"B","analysis":"μ=2，σ²=4 即 σ=2，f(x)=$\\frac{1}{2\\sqrt{2\\pi}}e^{-\\frac{(x-2)^2}{8}}$。","kps":["pdf"]},{"id":"6-4","no":4,"type":"choice","stem":"设总体 X~N(μ,σ²)，X₁, X₂, X₃ 是来自总体 X 的样本，μ̂=$\\frac{1}{3}$X₁+αX₂+$\\frac{1}{6}$X₃ 是未知参数 μ 的无偏估计，则 α=（　）","options":{"A":"$\\frac{1}{2}$","B":"$\\frac{1}{3}$","C":"$\\frac{1}{4}$","D":"$\\frac{2}{3}$"},"answer":"A","analysis":"系数和为 1：$\\frac{1}{3}$+α+$\\frac{1}{6}$=1，得 α=$\\frac{1}{2}$。","kps":["unbiased"]},{"id":"6-5","no":5,"type":"choice","stem":"设随机变量 X 的分布函数为 F(x)，则 Y=3X+1 的分布函数 G(y)=（　）","options":{"A":"3F(3y+1)","B":"F(3y+1)","C":"$F\\left(\\frac{y-1}{3}\\right)$","D":"$\\frac{1}{3}F\\left(\\frac{y-1}{3}\\right)$"},"answer":"C","analysis":"$G(y)=P\\{3X+1\\leq y\\}=P\\left\\{X\\leq\\frac{y-1}{3}\\right\\}=F\\left(\\frac{y-1}{3}\\right)$。","kps":["transform"]},{"id":"6-6","no":6,"type":"choice","stem":"设总体 X 在 (μ-ρ, μ+ρ) 上服从均匀分布，则参数 μ 的矩估计量为（　）","options":{"A":"$\\frac{1}{\\bar{X}}$","B":"$\\frac{1}{n-1}\\sum X_i$","C":"$\\frac{1}{n-1}\\sum X_i^2$","D":"X̄"},"answer":"D","analysis":"均匀分布关于 μ 对称，E(X)=μ，故 μ 的矩估计量为 X̄。","kps":["moment"]},{"id":"6-7","no":7,"type":"choice","stem":"设随机变量 U~N(0,1)，V~χ²(n)，且 U, V 相互独立，则 Y=U²+V 服从的分布为（　）","options":{"A":"χ²(n+1)","B":"χ²(2n)","C":"t(n+1)","D":"t(n)"},"answer":"A","analysis":"U²~χ²(1)，与 V 独立，故 U²+V~χ²(1+n)。","kps":["sampling_dist"]},{"id":"6-8","no":8,"type":"choice","stem":"设随机变量 X 与 Y 相互独立，且 X~N(0,1)，Y~N(1,1)，则（　）","options":{"A":"P{X+Y≤0}=$\\frac{1}{2}$","B":"P{X-Y≤0}=$\\frac{1}{2}$","C":"P{X+Y≤1}=$\\frac{1}{2}$","D":"P{X-Y≤1}=$\\frac{1}{2}$"},"answer":"C","analysis":"X+Y~N(1,2)，$P\\{X+Y\\leq1\\}=\\Phi\\left(\\frac{1-1}{\\sqrt{2}}\\right)=\\Phi(0)=\\frac{1}{2}$；而 X-Y~N(-1,2)，A、B、D 均不等于 $\\frac{1}{2}$。","kps":["common_dist"]}]},{"id":"blank","title":"二、填空题","questions":[{"id":"6-B1","no":1,"type":"blank","stem":"一袋子中装有 10 个球，其中 3 个白球，7 个红球，现采用不放回方式从中摸球两次，每次一个，则第二次才摸到白球的概率为____。","answer":"$\\frac{7}{30}$","analysis":"第一次红球、第二次白球：$\\frac{7}{10}$×$\\frac{3}{9}$=$\\frac{21}{90}$=$\\frac{7}{30}$。","kps":["classical"]},{"id":"6-B2","no":2,"type":"blank","stem":"设 A, B 为随机事件，A 与 B 互不相容，P(B)=0.2，则 P(ĀB)=____。","answer":"0.2","analysis":"A 与 B 互不相容即 AB=Φ，B⊂Ā，故 P(ĀB)=P(B)=0.2。","kps":["event_ops"]},{"id":"6-B3","no":3,"type":"blank","stem":"设随机变量 X 的概率密度为 f(x)=kx²（0≤x≤1），其他为 0，则 k=____。","answer":"3","analysis":"$\\int_0^1 kx^2dx=\\frac{k}{3}=1$，故 $k=3$。","kps":["pdf"]},{"id":"6-B4","no":4,"type":"blank","stem":"设总体 X 服从参数为 0.5 的指数分布，X₁, X₂, …, Xₙ 是 X 的一个样本，X̄ 是样本均值，则 D(X̄)=____。","answer":"$\\frac{4}{n}$","analysis":"$\\lambda=0.5$，$D(X)=\\frac{1}{\\lambda^2}=4$，故 $D(\\bar{X})=\\frac{4}{n}$。","kps":["sample_stats"]},{"id":"6-B5","no":5,"type":"blank","stem":"设随机变量 X 服从参数为 4 的泊松分布，则 E(3X²-2)=____。","answer":"58","analysis":"E(X)=D(X)=4，E(X²)=4+16=20，E(3X²-2)=60-2=58。","kps":["expectation"]},{"id":"6-B6","no":6,"type":"blank","stem":"设随机变量 X 与 Y 的方差分别为 D(X)=16，D(Y)=1，$\\rho_{xy}$=0.4，则 X 与 Y 的协方差 COV(X,Y)=____。","answer":"1.6","analysis":"Cov=ρ√(D(X)D(Y))=0.4×4×1=1.6。","kps":["covariance"]},{"id":"6-B7","no":7,"type":"blank","stem":"已知二维随机向量 (X,Y) 服从正态分布 N(μ₁,μ₂,σ₁²,σ₂²,ρ)，则 X 的边缘分布为 X~____。","answer":"N(μ₁,σ₁²)","analysis":"二维正态的边缘分布仍为正态，只保留对应的均值与方差。","kps":["normal2d"]}]},{"id":"solution","title":"三、解答题","questions":[{"id":"6-S3","no":"三","type":"solution","stem":"某射击小组有 20 名射手，其中一级射手 4 人，二级射手 8 人，三级射手 7 人，四级射手 1 人。各级射手能通过选拔进入比赛的概率依次为 0.9, 0.7, 0.5 和 0.2。(1) 求任选一名射手能通过选拔进入比赛的概率；(2) 若已知该选手能进入比赛，问是二级射手的概率有多大？","answer":"(1) 0.645；(2) 0.4341","solution":"设 B₁, B₂, B₃, B₄ 分别表示选手来自一、二、三、四级射手，A 表示能通过选拔进入比赛。\n(1) $P(A)=\\frac{4}{20}\\times0.9+\\frac{8}{20}\\times0.7+\\frac{7}{20}\\times0.5+\\frac{1}{20}\\times0.2=0.18+0.28+0.175+0.01=0.645$。\n(2) $P(B_2|A)=\\frac{P(B_2)P(A|B_2)}{P(A)}=\\frac{0.4\\times0.7}{0.645}=\\frac{0.28}{0.645}\\approx0.4341$。","kps":["conditional"]},{"id":"6-S4","no":"四","type":"solution","stem":"设二维连续型随机变量 (X,Y) 的联合概率密度函数为 f(x,y)=$\\frac{1}{8}$(x+y)（0≤x≤2，0≤y≤2），其他为 0。(1) 求关于 X、Y 的边缘概率密度 $f_X(x)$、$f_Y(y)$；(2) 判断 X 与 Y 是否相互独立？为什么？","answer":"$f_X(x)=\\frac{x+1}{4}$（0≤x≤2）；$f_Y(y)=\\frac{y+1}{4}$（0≤y≤2）；X 与 Y 不相互独立","solution":"(1) $f_X(x)=\\int_0^2\\frac{1}{8}(x+y)dy=\\frac{1}{8}(2x+2)=\\frac{x+1}{4}$，$0\\leq x\\leq2$；其他为 0。\n同理 $f_Y(y)=\\frac{y+1}{4}$，$0\\leq y\\leq2$；其他为 0。\n(2) 因为 $f_X(x)f_Y(y)=\\frac{x+1}{4}\\cdot\\frac{y+1}{4}\\neq f(x,y)$，所以 X 与 Y 不是相互独立的。","kps":["joint"]},{"id":"6-S5","no":"五","type":"solution","stem":"有一批建筑房屋用的木柱，其中 80% 的长度不小于 3 米。现从这批木柱中随机地取出 100 根，试用中心极限定理计算其中至少有 30 根短于 3 米的概率是多少？","answer":"≈0.0062","solution":"设 X 为 100 根木柱中短于 3 米的根数，则 X~B(100,0.2)，E(X)=20，D(X)=16。\n由中心极限定理，$\\frac{X-20}{4}$ 近似服从 N(0,1)。\n$P\\{X\\geq30\\}=1-P\\{X\u003c30\\}=1-P\\left\\{\\frac{X-20}{4}\u003c\\frac{30-20}{4}\\right\\}\\approx1-\\Phi(2.5)=1-0.9938=0.0062$。","kps":["clt"]},{"id":"6-S6","no":"六","type":"solution","stem":"设总体 X 的概率密度函数是 $f(x)=\\frac{1}{\\theta}e^{-\\frac{x}{\\theta}}$（x\u003e0），其他为 0，θ\u003e0 为未知参数，X₁,X₂,…,Xₙ 是一组样本值，求参数 θ 的最大似然估计。","answer":"θ̂=X̄","solution":"似然函数 $L(\\theta)=\\prod\\frac{1}{\\theta}e^{-\\frac{x_i}{\\theta}}=\\frac{1}{\\theta^n}e^{-\\frac{1}{\\theta}\\sum x_i}$。\n取对数：$\\ln L(\\theta)=-n\\ln\\theta-\\frac{1}{\\theta}\\sum x_i$。\n求导并令其为 0：$\\frac{d\\ln L}{d\\theta}=-\\frac{n}{\\theta}+\\frac{1}{\\theta^2}\\sum x_i=0$，解得 $\\theta=\\frac{\\sum x_i}{n}$，即 θ 的最大似然估计量为 $\\hat{\\theta}=\\bar{X}$。","kps":["mle"]},{"id":"6-S7","no":"七","type":"solution","stem":"某工厂生产的零件重量服从正态分布 N(μ,σ²)，现从该厂生产的零件中抽取 9 个，测得其重量为（单位：克）45.3, 45.4, 45.1, 45.3, 45.5, 45.7, 45.4, 45.3, 45.6，试求总体方差 σ² 的 0.95 置信区间。","answer":"(0.0148, 0.1193)","solution":"σ² 的 1-α 置信区间为 $\\left(\\frac{(n-1)S^2}{\\chi^2_{\\alpha/2}(n-1)},\\ \\frac{(n-1)S^2}{\\chi^2_{1-\\alpha/2}(n-1)}\\right)$，其中 n=9。\n由数据算得 S²=0.0325，(n-1)S²=0.26，查表 $\\chi^2_{0.025}(8)=17.5345$，$\\chi^2_{0.975}(8)=2.1797$。\n故 ($\\frac{0.26}{17.5345}$, $\\frac{0.26}{2.1797}$)=(0.0148, 0.1193)。","kps":["ci_var"]},{"id":"6-S8","no":"八","type":"solution","stem":"从甲地发送一个讯号到乙地。设乙地接收到的讯号值服从正态分布 N(μ,0.2²)，其中 μ 为甲地发送的真实讯号值。现甲地重复发送同一讯号 5 次，乙地接收到的讯号值，经计算 x̄=8.15，设接收方有理由猜测甲地发送的讯号值为 8，问在 α=0.05 下能否接受这种猜测？","answer":"接受 H₀，可以认为猜测成立（u=1.6771\u003c1.96）","solution":"总体 X~N(μ,0.2²)，设 H₀: μ=8，H₁: μ≠8。\n检验统计量 $U=\\frac{\\bar{X}-\\mu_0}{\\sigma/\\sqrt{n}}$，拒绝域 $W=\\{|U|\\geq z_{\\alpha/2}\\}=\\{|U|\\geq1.96\\}$。\n由 x̄=8.15，σ=0.2，n=5，得 $u=\\frac{8.15-8}{0.2/\\sqrt{5}}=\\frac{0.15}{0.0894}\\approx1.6771\\notin W$。\n故不能拒绝原假设，即接受 H₀，可以认为猜测成立。","kps":["testing"]}]}]},{"id":"paper-7","title":"综合测试（一）","short":"综合测试（一）","source":"daan/927fd7795312bbc02961d3a0a5256449.png, daan/f2fa1278fa46656fc172988d3e398859.png","sections":[{"id":"choice","title":"一、单项选择题","questions":[{"id":"7-1","no":1,"type":"choice","stem":"如果事件 $A$ 与 $B$ 相互独立，$P(A)=0.2$，$P(B)=0.6$，则 $P(\\bar{A}|B)=$（　）","options":{"A":"0.2","B":"0.6","C":"0.8","D":"0.12"},"answer":"C","analysis":"A 与 B 独立，则 $\\bar{A}$ 与 B 也独立，$P(\\bar{A}|B)=P(\\bar{A})=1-P(A)=0.8$。","kps":["independence","conditional"]},{"id":"7-2","no":2,"type":"choice","stem":"某人投篮的命中率为 0.45，以 $X$ 表示他首次投中时累计已投篮的次数，则 $P\\{X=4\\}=$（　）","options":{"A":"$0.45^4$","B":"$0.45^4\\times0.55$","C":"$0.55^3\\times0.45$","D":"$C_4^3\\,0.55^3\\times0.45$"},"answer":"C","analysis":"首次在第 4 次投中，即前 3 次均未中、第 4 次命中：$P\\{X=4\\}=0.55^3\\times0.45$。","kps":["independence"]},{"id":"7-3","no":3,"type":"choice","stem":"已知随机变量 $X$ 的分布律为（$X=-2,1,3$ 的概率依次为 $0.2,p,0.3$），且 $E(X)=\\mu$，则有（　）","options":{"A":"$p=0.4,\\mu=0.9$","B":"$p=0.5,\\mu=1$","C":"$p=0.5,\\mu=1.8$","D":"$p=0.4,\\mu=1.7$"},"answer":"B","analysis":"由分布律归一化得 $0.2+p+0.3=1$，即 $p=0.5$；$E(X)=(-2)\\times0.2+1\\times0.5+3\\times0.3=1$。","kps":["pdf","expectation"]},{"id":"7-4","no":4,"type":"choice","stem":"设随机变量 $X$ 与 $Y$ 相互独立，且 $X\\sim N(3,9)$，$Y\\sim N(2,4)$，若 $Z=X-Y$，则有（　）","options":{"A":"$Z\\sim N(1,13)$","B":"$Z\\sim N(1,5)$","C":"$Z\\sim N(5,13)$","D":"$Z\\sim N(5,5)$"},"answer":"A","analysis":"$E(Z)=3-2=1$，$D(Z)=D(X)+D(Y)=9+4=13$（独立时方差相加），故 $Z\\sim N(1,13)$。","kps":["expectation","transform"]},{"id":"7-5","no":5,"type":"choice","stem":"设二维随机变量 $(X,Y)$ 的分布律为：$P\\{X=0,Y=-1\\}=0$，$P\\{X=0,Y=0\\}=0.3$，$P\\{X=0,Y=1\\}=0.2$；$P\\{X=1,Y=-1\\}=0.2$，$P\\{X=1,Y=0\\}=0$，$P\\{X=1,Y=1\\}=0.1$；$P\\{X=2,Y=-1\\}=0.1$，$P\\{X=2,Y=0\\}=0$，$P\\{X=2,Y=1\\}=0.1$。$F(x,y)$ 为其联合分布函数，则 $F(1,0)=$（　）","options":{"A":"0.1","B":"0.3","C":"0.5","D":"0.6"},"answer":"C","analysis":"$F(1,0)=P\\{X\\le1,Y\\le0\\}=P\\{X=0,Y=-1\\}+P\\{X=0,Y=0\\}+P\\{X=1,Y=-1\\}+P\\{X=1,Y=0\\}=0+0.3+0.2+0=0.5$。","kps":["joint"]},{"id":"7-6","no":6,"type":"choice","stem":"设随机变量 $X$ 与 $Y$ 相互独立，且 $X\\sim N(0,1)$，$Y\\sim N(0,1)$，则 $X^2+Y^2$ 服从的分布是（　）","options":{"A":"$N(0,2)$","B":"$\\chi^2(2)$","C":"$t(2)$","D":"$F(1,1)$"},"answer":"B","analysis":"两个独立的 $\\chi^2(1)$ 变量之和仍为 $\\chi^2$ 分布，自由度为 1+1=2，即 $X^2+Y^2\\sim\\chi^2(2)$。","kps":["sampling_dist"]},{"id":"7-7","no":7,"type":"choice","stem":"设总体 $X$ 服从参数为 $\\lambda$ 的泊松分布，$X_1,X_2,…,X_n$ 为总体的一个样本，$\\bar{X}=\\frac{1}{n}\\sum_{i=1}^{n}X_i$，则 $D(\\bar{X})=$（　）","options":{"A":"$\\frac{\\lambda^2}{n}$","B":"$\\frac{\\lambda}{n}$","C":"$\\frac{\\lambda^2}{n^2}$","D":"$\\frac{\\lambda}{n^2}$"},"answer":"B","analysis":"泊松分布 $E(X)=D(X)=\\lambda$，故 $D(\\bar{X})=\\frac{D(X)}{n}=\\frac{\\lambda}{n}$。","kps":["sample_stats","common_dist"]}]},{"id":"blank","title":"二、填空题","questions":[{"id":"7-B1","no":1,"type":"blank","stem":"设随机变量 $X$ 的概率密度为 $f(x)=kx^3$（$0\u003cx\u003c1$），$f(x)=0$（其他），则常数 $k=$____。","answer":"4","analysis":"由归一性 $\\int_0^1 kx^3dx=\\frac{k}{4}=1$，得 $k=4$。","kps":["pdf"]},{"id":"7-B2","no":2,"type":"blank","stem":"设随机变量 $X$ 在区间 $(1,5)$ 上服从均匀分布，则 $P(0\u003cX\u003c4)=$____。","answer":"0.75","analysis":"区间长度 4，$P(0\u003cX\u003c4)=P(1\u003cX\u003c4)=\\frac{4-1}{4}=\\frac{3}{4}=0.75$。","kps":["common_dist"]},{"id":"7-B3","no":3,"type":"blank","stem":"设随机变量 $X\\sim N(0.5,1)$，$Y=2X-1$，则 $Y$ 的概率密度为 $f(y)=$____（$-\\infty\u003cy\u003c+\\infty$）。","answer":"$\\frac{1}{2\\sqrt{2\\pi}}e^{-\\frac{y^2}{8}}$","analysis":"$E(Y)=2\\times0.5-1=0$，$D(Y)=2^2\\times1=4$，故 $Y\\sim N(0,4)$，密度为 $\\frac{1}{\\sqrt{2\\pi}\\cdot2}e^{-\\frac{y^2}{2\\times4}}=\\frac{1}{2\\sqrt{2\\pi}}e^{-\\frac{y^2}{8}}$。","kps":["transform"]},{"id":"7-B4","no":4,"type":"blank","stem":"已知 $E(X)=1$，$D(X)=2$，则 $E(X^2)=$____。","answer":"3","analysis":"$E(X^2)=D(X)+[E(X)]^2=2+1^2=3$。","kps":["expectation"]},{"id":"7-B5","no":5,"type":"blank","stem":"设 $X_1,…,X_n$ 是来自总体 $X$ 的样本，$g_1=\\frac{1}{2}X_1+\\frac{1}{2}X_2$，$g_2=\\frac{1}{3}X_1+\\frac{1}{3}X_2+\\frac{1}{3}X_3$，$g_3=\\frac{1}{4}X_1+\\frac{1}{4}X_2+\\frac{1}{4}X_3+\\frac{1}{4}X_4$ 为总体均值 $\\mu$ 的无偏估计量，则其中最有效的是____。","answer":"$g_3$","analysis":"三者均为无偏估计，方差分别为 $\\frac{\\sigma^2}{2},\\frac{\\sigma^2}{3},\\frac{\\sigma^2}{4}$，$g_3$ 方差最小，最有效。","kps":["unbiased"]},{"id":"7-B6","no":6,"type":"blank","stem":"设 $X,Y$ 是直角三角形的两个锐角，则 $X,Y$ 的相关系数 $\\rho_{XY}=$____。","answer":"-1","analysis":"直角三角形两锐角之和为 $90^°$（常数），$Y=90^°-X$，二者完全负线性相关，且 $D(X)\u003e0$，故 $\\rho_{XY}=-1$。","kps":["covariance"]},{"id":"7-B7","no":7,"type":"blank","stem":"若 $t\\sim t(n)$，则 $t^2$ 服从____。","answer":"$F(1,n)$","analysis":"$t(n)$ 变量定义为 $t=\\frac{Z}{\\sqrt{Y/n}}$（$Z\\sim N(0,1)$，$Y\\sim\\chi^2(n)$ 独立），$t^2=\\frac{Z^2/1}{Y/n}\\sim F(1,n)$。","kps":["sampling_dist"]}]},{"id":"solution","title":"三、综合题","questions":[{"id":"7-S1","no":1,"type":"solution","stem":"已知男人中有 5% 是色盲患者，女人中有 0.25% 是色盲患者，今从男女人数相等的人群中随机地挑选一人，求：(1) 此人是色盲患者的概率；(2) 若已知一个人患色盲，则该色盲患者是男性的概率。","answer":"(1) 0.02625（约 0.0263）；(2) $\\frac{20}{21}\\approx0.9524$","solution":"设 $A$：色盲患者，$B$：男人。由男女人数相等，$P(B)=P(\\bar{B})=0.5$，$P(A|B)=0.05$，$P(A|\\bar{B})=0.0025$。\n(1) 由全概率公式 $P(A)=P(B)P(A|B)+P(\\bar{B})P(A|\\bar{B})=0.5\\times0.05+0.5\\times0.0025=0.02625$。\n(2) 由贝叶斯公式 $P(B|A)=\\frac{P(B)P(A|B)}{P(A)}=\\frac{0.5\\times0.05}{0.02625}=\\frac{20}{21}\\approx0.9524$。","kps":["conditional"]},{"id":"7-S2","no":2,"type":"solution","stem":"随机变量 $X$ 与 $Y$ 相互独立，且其概率密度函数分别为 $f_X(x)=2x$（$0\u003cx\u003c1$），$f_X(x)=0$（其他）；$f_Y(y)=e^{-y}$（$y\u003e0$），$f_Y(y)=0$（$y\\le0$）。(1) 求关于 $X$ 与 $Y$ 的联合概率密度函数 $f(x,y)$；(2) 求 $X$ 的三阶矩 $E(X^3)$；(3) 求概率 $P\\{X+Y\\le2\\}$。","answer":"(1) $f(x,y)=2xe^{-y}$（$0\u003cx\u003c1,y\u003e0$），其他为 0；(2) $\\frac{2}{5}$；(3) $1-2e^{-2}$","solution":"(1) 因 $X,Y$ 相互独立，$f(x,y)=f_X(x)f_Y(y)=2xe^{-y}$（$0\u003cx\u003c1,y\u003e0$），其他为 0。\n(2) $E(X^3)=\\int_0^1 x^3\\cdot2xdx=\\frac{2}{5}x^5\\big|_0^1=\\frac{2}{5}$。\n(3) $P\\{X+Y\\le2\\}=\\int_0^1dx\\int_0^{2-x}2xe^{-y}dy=\\int_0^1 2x(1-e^{-(2-x)})dx=1-2e^{-2}$。","kps":["expectation","joint"]},{"id":"7-S3","no":3,"type":"solution","stem":"设总体 $X$ 的概率密度为 $f(x)=\\frac{1}{\\sqrt{\\theta}}e^{-\\frac{x-1}{\\sqrt{\\theta}}}$（$x\u003e1$），$f(x)=0$（其他），$\\theta\u003e0$，求参数 $\\theta$ 的极大似然估计。","answer":"$\\hat{\\theta}=(\\bar{X}-1)^2$","solution":"设 $X_1,…,X_n$ 是样本，$x_1,…,x_n$ 是观测值，则\n$L(\\theta)=\\prod_{i=1}^n f(x_i;\\theta)=\\theta^{-\\frac{n}{2}}e^{-\\frac{\\sum_{i=1}^n x_i-n}{\\sqrt{\\theta}}}$，\n$\\ln L(\\theta)=-\\frac{n}{2}\\ln\\theta-\\frac{1}{\\sqrt{\\theta}}\\left(\\sum_{i=1}^n x_i-n\\right)$。\n令 $\\frac{d\\ln L(\\theta)}{d\\theta}=-\\frac{n}{2\\theta}+\\frac{1}{2\\theta\\sqrt{\\theta}}\\left(\\sum_{i=1}^n x_i-n\\right)=0$，\n解得 $\\theta=\\left(\\frac{1}{n}\\sum_{i=1}^n x_i-1\\right)^2=(\\bar{x}-1)^2$，故 $\\hat{\\theta}=(\\bar{X}-1)^2$。","kps":["mle"]},{"id":"7-S4","no":4,"type":"solution","stem":"一箱同型号的零件共有 400 个，已知该型号零件的重量是一个随机变量，其数学期望为 0.5kg，方差为 0.01kg$^2$，试利用中心极限定理计算这 400 个零件的总重量超过 202kg 的概率。","answer":"$\\approx0.1587$","solution":"设 $X_i$ 为第 $i$ 个零件的重量，$i=1,2,…,400$，则 $E(X_i)=0.5$，$D(X_i)=0.01$。\n由中心极限定理，$\\frac{\\sum_{i=1}^{400}X_i-400\\times0.5}{\\sqrt{400\\times0.01}}=\\frac{\\sum_{i=1}^{400}X_i-200}{2}$ 近似服从 $N(0,1)$。\n所求概率 $P\\left\\{\\sum_{i=1}^{400}X_i\u003e202\\right\\}=P\\left\\{\\frac{\\sum X_i-200}{2}\u003e\\frac{202-200}{2}\\right\\}\\approx1-\\Phi(1)=1-0.8413=0.1587$。","kps":["clt"]},{"id":"7-S5","no":5,"type":"solution","stem":"已知某种材料的抗压强度 $X\\sim N(\\mu,\\sigma^2)$，现随机地抽取 10 个试件进行抗压试验，测得数据如下：482，493，457，471，510，446，435，418，394，469。(1) 求平均抗压强度 $\\mu$ 的置信度为 95% 的置信区间；(2) 求抗压强度的方差 $\\sigma^2$ 的置信度为 95% 的置信区间。","answer":"(1) $(432.3064,\\,482.6936)$；(2) $(586.7966,\\,4133.6521)$","solution":"由计算得 $\\bar{x}=457.5$，$s=35.2176$，$n=10$，$\\alpha=0.05$，查表 $t_{0.025}(9)=2.2622$。\n(1) $\\mu$ 的 95% 置信区间为 $\\bar{x}\\pm t_{\\alpha/2}(n-1)\\frac{s}{\\sqrt{n}}=457.5\\pm2.2622\\times\\frac{35.2176}{\\sqrt{10}}$，即 $(432.3064,\\,482.6936)$。\n(2) 查表 $\\chi^2_{0.025}(9)=19.0228$，$\\chi^2_{0.975}(9)=2.7004$，$\\sigma^2$ 的 95% 置信区间为 $\\left(\\frac{(n-1)s^2}{\\chi^2_{\\alpha/2}(n-1)},\\frac{(n-1)s^2}{\\chi^2_{1-\\alpha/2}(n-1)}\\right)$，即 $(586.7966,\\,4133.6521)$。","kps":["ci_mean","ci_var"]},{"id":"7-S6","no":6,"type":"solution","stem":"已知维尼纶纤度在正常条件下服从正态分布，且标准差为 0.048。从某天产品中抽取 5 根纤维，测得其样本标准差 $s=0.088$，问这一天纤度的总体标准差是否正常？（取 $\\alpha=0.05$）","answer":"拒绝 $H_0$，认为这一天的总体标准差不正常","solution":"(1) 提出假设 $H_0:\\sigma^2=0.048^2$，$H_1:\\sigma^2\\ne0.048^2$。\n(2) 选取检验统计量 $\\chi^2=\\frac{(n-1)S^2}{\\sigma_0^2}$。\n(3) 拒绝域 $W=\\{\\chi^2\\ge\\chi^2_{\\alpha/2}(n-1)\\}$ 或 $\\{\\chi^2\\le\\chi^2_{1-\\alpha/2}(n-1)\\}$。\n(4) $n=5$，$\\alpha=0.05$，查表 $\\chi^2_{0.025}(4)=11.143$，$\\chi^2_{0.975}(4)=0.484$；计算 $\\chi^2=\\frac{4\\times0.088^2}{0.048^2}=13.4444$。\n(5) 因为 $\\chi^2\\in W$，故在 $\\alpha=0.05$ 下拒绝 $H_0$，即这一天纤度的总体标准差不正常。","kps":["testing"]}]}]},{"id":"paper-8","title":"综合测试（二）","short":"综合测试（二）","source":"daan/2442e5887141d7dcdf19b08788fbda11.png, daan/370e72d28eab8cc1f64d3a6ee14f650e.png","sections":[{"id":"choice","title":"一、单项选择题","questions":[{"id":"8-1","no":1,"type":"choice","stem":"设 $A,B,C$ 表示三个随机事件，则“$A$ 发生且 $B,C$ 中至少有一事件发生”为（　）","options":{"A":"$ABC$","B":"$AB\\cup C$","C":"$A(B\\cup C)$","D":"$A\\cup BC$"},"answer":"C","analysis":"$A$ 发生且 $B,C$ 至少有一个发生即 $A\\cap(B\\cup C)=A(B\\cup C)$。","kps":["event_ops"]},{"id":"8-2","no":2,"type":"choice","stem":"下列函数中是随机变量 $X$ 的分布函数的是（　）","options":{"A":"$F(x)=\\frac{1}{1+x^2}$，$-\\infty\u003cx\u003c\\infty$","B":"$F(x)=0$（$x\u003c0$）；$F(x)=\\frac{x}{1+x}$（$x\\ge0$）","C":"$F(x)=e^{-x}$，$-\\infty\u003cx\u003c\\infty$","D":"$F(x)=\\frac{3}{4}+\\frac{1}{2\\pi}arctan x$，$-\\infty\u003cx\u003c\\infty$"},"answer":"B","analysis":"分布函数需单调不减、右连续且 $F(-\\infty)=0$，$F(+\\infty)=1$。A 趋于 0，不满足 $F(+\\infty)=1$；C 单调递减；D 当 $x\\to-\\infty$ 时趋于 $3/4-1/4=1/2\\ne0$，当 $x\\to+\\infty$ 时趋于 1，但左端极限不为 0；只有 B 满足。","kps":["pdf"]},{"id":"8-3","no":3,"type":"choice","stem":"设离散型随机变量 $X$ 的分布律为 $P\\{X=k\\}=\\frac{k+1}{10}$，$k=0,1,2,3$，则 $E(X)=$（　）","options":{"A":"1.8","B":"2","C":"2.2","D":"2.4"},"answer":"B","analysis":"$k=0,1,2,3$ 时概率依次为 $0.1,0.2,0.3,0.4$，故 $E(X)=0\\times0.1+1\\times0.2+2\\times0.3+3\\times0.4=2$。","kps":["expectation"]},{"id":"8-4","no":4,"type":"choice","stem":"设总体 $X\\sim N(\\mu,2^2)$，其中 $\\mu$ 未知，$X_1,X_2,…,X_n$ 来自总体的样本，样本均值为 $\\bar{X}$，样本方差为 $S^2$，则下列各式中不是统计量的是（　）","options":{"A":"$2\\bar{X}$","B":"$\\frac{\\bar{X}-\\mu}{2}$","C":"$\\frac{S^2}{4}$","D":"$\\frac{(n-1)S^2}{4}$"},"answer":"B","analysis":"统计量是样本的函数且不含任何未知参数，$\\mu$ 未知，故 $\\frac{\\bar{X}-\\mu}{2}$ 不是统计量。","kps":["sample_stats"]},{"id":"8-5","no":5,"type":"choice","stem":"设 $X_1,X_2$ 是取自总体服从正态分布 $N(\\mu,\\sigma^2)$ 的样本，则下列 $\\mu$ 的无偏估计量中哪个最有效（　）","options":{"A":"$\\hat{\\mu}_1=\\frac{1}{2}X_1+\\frac{1}{2}X_2$","B":"$\\hat{\\mu}_2=\\frac{1}{3}X_1+\\frac{2}{3}X_2$","C":"$\\hat{\\mu}_3=\\frac{1}{4}X_1+\\frac{3}{4}X_2$","D":"$\\hat{\\mu}_4=\\frac{2}{5}X_1+\\frac{3}{5}X_2$"},"answer":"A","analysis":"四个估计量系数和均为 1，都无偏；方差为 $(a^2+b^2)\\sigma^2$，当 $a=b=\\frac{1}{2}$ 时 $a^2+b^2$ 最小，故 $\\hat{\\mu}_1$ 最有效。","kps":["unbiased"]},{"id":"8-6","no":6,"type":"choice","stem":"设随机变量 $(X,Y)\\sim N(\\mu_1,\\mu_2,\\sigma_1^2,\\sigma_2^2,\\rho)$，① $X,Y$ 一定相互独立；② 若 $\\rho=0$，则 $X,Y$ 一定相互独立；③ $X$ 和 $Y$ 都服从一维正态分布；④ 若 $X,Y$ 相互独立，则 $\\mathrm{cov}(X,Y)=0$。上述几种说法中正确的是（　）","options":{"A":"②③","B":"①②④","C":"①③","D":"②③④"},"answer":"D","analysis":"二维正态中 $\\rho=0$ 与独立等价；边缘分布均为一维正态；独立必不相关即 $\\mathrm{cov}(X,Y)=0$；但二维正态并不一定独立，①错。正确的是②③④。","kps":["normal2d"]},{"id":"8-7","no":7,"type":"choice","stem":"设 $X_1,X_2,…,X_n$ 为总体 $N(1,2^2)$ 的样本，$\\bar{X}$ 为样本均值，则下列结论正确的是（　）","options":{"A":"$\\frac{\\bar{X}-1}{2/\\sqrt{n}}\\sim t(n)$","B":"$\\frac{1}{4}\\sum_{i=1}^n(X_i-1)^2\\sim F(n,1)$","C":"$\\frac{\\bar{X}-1}{\\sqrt{2}/\\sqrt{n}}\\sim N(0,1)$","D":"$\\frac{1}{4}\\sum_{i=1}^n(X_i-1)^2\\sim\\chi^2(n)$"},"answer":"D","analysis":"由 $X_i\\sim N(1,4)$ 得 $\\frac{X_i-1}{2}\\sim N(0,1)$，故 $\\sum_{i=1}^n\\left(\\frac{X_i-1}{2}\\right)^2=\\frac{1}{4}\\sum_{i=1}^n(X_i-1)^2\\sim\\chi^2(n)$。","kps":["sampling_dist"]}]},{"id":"blank","title":"二、填空题","questions":[{"id":"8-B1","no":1,"type":"blank","stem":"已知 $P(A)=0.92$，$P(B)=0.93$，$P(B|A)=0.95$，则 $P(A|B)=$____，$P(A\\cup B)=$____。（保留小数点后四位）","answer":"0.9398；0.976","analysis":"由乘法公式 $P(AB)=P(A)P(B|A)=0.92\\times0.95=0.874$，故 $P(A|B)=\\frac{P(AB)}{P(B)}=\\frac{0.874}{0.93}\\approx0.9398$；$P(A\\cup B)=P(A)+P(B)-P(AB)=0.92+0.93-0.874=0.976$。","kps":["event_ops","conditional"]},{"id":"8-B2","no":2,"type":"blank","stem":"在电路中电压超过额定值的概率为 $p_1$，在电压超过额定值的情况下，仪器烧坏的概率为 $p_2$，则由于电压超过额定值使仪器烧坏的概率为____。","answer":"$p_1p_2$","analysis":"由乘法公式，所求概率为 $P(AB)=P(A)P(B|A)=p_1p_2$。","kps":["conditional"]},{"id":"8-B3","no":3,"type":"blank","stem":"设 $D(X)=4$，$D(Y)=1$，$\\rho_{XY}=0.6$，则 $D(3X-2Y)=$____。","answer":"25.6","analysis":"$\\mathrm{Cov}(X,Y)=\\rho_{XY}\\sqrt{D(X)D(Y)}=0.6\\times2=1.2$，$D(3X-2Y)=9D(X)+4D(Y)-12\\mathrm{Cov}(X,Y)=36+4-14.4=25.6$。","kps":["expectation","covariance"]},{"id":"8-B4","no":4,"type":"blank","stem":"若连续型随机变量 $X$ 的概率密度为 $f(x)=\\frac{1}{2}x$（$0\u003cx\u003c2$），$f(x)=0$（其他），则 $Y=2X-1$ 的概率密度为 $f_Y(y)=$____。","answer":"$\\frac{y+1}{8}$（$-1\u003cy\u003c3$）","analysis":"$Y=2X-1$ 单调，反函数 $x=\\frac{y+1}{2}$，故 $f_Y(y)=f_X\\left(\\frac{y+1}{2}\\right)\\cdot\\frac{1}{2}=\\frac{1}{2}\\cdot\\frac{y+1}{2}\\cdot\\frac{1}{2}=\\frac{y+1}{8}$，$-1\u003cy\u003c3$。","kps":["transform"]},{"id":"8-B5","no":5,"type":"blank","stem":"设 $T\\sim t(n)$，$\\lambda\u003e0$，若 $P\\{T\u003e\\lambda\\}=\\alpha$，则 $P\\{|T|\u003c\\lambda\\}=$____。","answer":"$1-2\\alpha$","analysis":"t 分布关于 0 对称，$P\\{|T|\\ge\\lambda\\}=2P\\{T\\ge\\lambda\\}=2\\alpha$，故 $P\\{|T|\u003c\\lambda\\}=1-2\\alpha$。","kps":["sampling_dist"]},{"id":"8-B6","no":6,"type":"blank","stem":"若 $c$ 为任意实数，则 $E(X-c)^2$____$D(X)$。（填 $\u003e$、$\\ge$、$\u003c$、$\\le$ 中的一个）","answer":"$\\ge$","analysis":"$E(X-c)^2=D(X)+[E(X)-c]^2\\ge D(X)$，当 $c=E(X)$ 时取等号。","kps":["expectation"]},{"id":"8-B7","no":7,"type":"blank","stem":"设总体 $X\\sim\\pi(\\lambda)$，$\\lambda\u003e0$ 是未知参数，$X_1,…,X_n$ 是取自总体的随机样本，$\\bar{X}$ 是样本均值，$S^2$ 是样本方差，若 $\\frac{1}{3}\\bar{X}+kS^2$ 是参数 $\\lambda$ 的无偏估计，则 $k=$____。","answer":"$\\frac{2}{3}$","analysis":"泊松总体 $E(X)=\\lambda$，$E(S^2)=\\lambda$，故 $E\\left(\\frac{1}{3}\\bar{X}+kS^2\\right)=\\frac{1}{3}\\lambda+k\\lambda=\\lambda$，得 $k=\\frac{2}{3}$。","kps":["unbiased"]},{"id":"8-B8","no":8,"type":"blank","stem":"设总体 $X$ 服从正态分布 $N(\\mu,0.9^2)$，现抽取 9 个样品检查，得样本均值 $\\bar{x}=7.36$，则 $\\mu$ 的置信度为 0.95 的置信区间为____。","answer":"$(6.772,\\,7.948)$","analysis":"$\\sigma=0.9$ 已知，$n=9$，$\\alpha=0.05$，$z_{0.025}=1.96$，区间为 $\\bar{x}\\pm z_{\\alpha/2}\\frac{\\sigma}{\\sqrt{n}}=7.36\\pm1.96\\times\\frac{0.9}{3}=7.36\\pm0.588$，即 $(6.772,\\,7.948)$。（原卷答案印作 6.722，应为笔误）","kps":["ci_mean"]}]},{"id":"solution","title":"三、综合题","questions":[{"id":"8-S1","no":1,"type":"solution","stem":"一个机床有 $\\frac{1}{3}$ 的时间加工零件 A，其余时间加工零件 B。加工零件 A 时停机的概率是 0.3，加工零件 B 时停机的概率是 0.4。求：(1) 该机床停机的概率；(2) 若该机床已停机，求它是在加工零件 A 时发生停机的概率。","answer":"(1) $\\frac{11}{30}\\approx0.3667$；(2) $\\frac{3}{11}\\approx0.2727$","solution":"设 $C$：机床加工零件 A，$B$：机床停机。$P(C)=\\frac{1}{3}$，$P(\\bar{C})=\\frac{2}{3}$，$P(B|C)=0.3$，$P(B|\\bar{C})=0.4$。\n(1) $P(B)=P(C)P(B|C)+P(\\bar{C})P(B|\\bar{C})=\\frac{1}{3}\\times0.3+\\frac{2}{3}\\times0.4=\\frac{11}{30}\\approx0.3667$。\n(2) $P(C|B)=\\frac{P(C)P(B|C)}{P(B)}=\\frac{\\frac{1}{3}\\times0.3}{\\frac{11}{30}}=\\frac{3}{11}\\approx0.2727$。","kps":["conditional"]},{"id":"8-S2","no":2,"type":"solution","stem":"设二维随机变量 $(X,Y)$ 的概率密度函数为 $f(x,y)=\\frac{3}{4}$（$(x,y)\\in G$），$f(x,y)=0$（其他），其中 $G=\\{(x,y)|0\u003cx\u003c1,\\,y^2\u003cx\\}$。(1) 求关于 $X$、$Y$ 的边缘概率密度 $f_X(x)$、$f_Y(y)$，并由此判断 $X$ 与 $Y$ 是否相互独立？(2) 求 $E(X)$，$E(Y)$，$E(XY)$，并由此判断 $X$ 与 $Y$ 是否互不相关？","answer":"(1) $f_X(x)=\\frac{3}{2}\\sqrt{x}$（$0\u003cx\u003c1$）；$f_Y(y)=\\frac{3}{4}(1-y^2)$（$-1\u003cy\u003c1$）；不独立；(2) $E(X)=\\frac{3}{5}$，$E(Y)=0$，$E(XY)=0$，不相关","solution":"(1) 当 $0\u003cx\u003c1$ 时，$-\\sqrt{x}\u003cy\u003c\\sqrt{x}$，$f_X(x)=\\int_{-\\sqrt{x}}^{\\sqrt{x}}\\frac{3}{4}dy=\\frac{3}{2}\\sqrt{x}$；其他为 0。\n当 $-1\u003cy\u003c1$ 时，$y^2\u003cx\u003c1$，$f_Y(y)=\\int_{y^2}^{1}\\frac{3}{4}dx=\\frac{3}{4}(1-y^2)$；其他为 0。\n因为 $f(x,y)\\ne f_X(x)f_Y(y)$，所以 $X$ 与 $Y$ 不相互独立。\n(2) $E(X)=\\int_{-1}^{1}dy\\int_{y^2}^{1}x\\cdot\\frac{3}{4}dx=\\int_{-1}^{1}\\frac{3}{8}(1-y^4)dy=\\frac{3}{5}$；$E(Y)=\\int_{-1}^{1}y\\cdot\\frac{3}{4}(1-y^2)dy=0$；$E(XY)=\\int_{-1}^{1}dy\\int_{y^2}^{1}xy\\cdot\\frac{3}{4}dx=0$。\n因为 $\\mathrm{Cov}(X,Y)=E(XY)-E(X)E(Y)=0$，所以 $X$ 与 $Y$ 不相关。","kps":["expectation","covariance","joint"]},{"id":"8-S3","no":3,"type":"solution","stem":"某电子计算机主机有 100 个终端，每个终端有 80% 的时间被使用，若各个终端是否被使用是相互独立的，试用中心极限定理估算同时被使用的终端数在 75 到 85 之间的概率。","answer":"$\\approx0.7888$","solution":"设 $X$ 为被同时使用的终端数，则 $X\\sim B(100,0.8)$，$E(X)=100\\times0.8=80$，$D(X)=100\\times0.8\\times0.2=16$。\n由中心极限定理 $\\frac{X-80}{4}$ 近似服从 $N(0,1)$。\n所求概率 $P(75\u003cX\u003c85)=P\\left(\\frac{75-80}{4}\u003c\\frac{X-80}{4}\u003c\\frac{85-80}{4}\\right)\\approx\\Phi(1.25)-\\Phi(-1.25)=2\\Phi(1.25)-1=2\\times0.8944-1=0.7888$。","kps":["clt"]},{"id":"8-S4","no":4,"type":"solution","stem":"设总体密度函数为 $f(x)=2\\sqrt{\\frac{\\theta}{\\pi}}e^{-\\theta x^2}$（$x\u003e0$），$f(x)=0$（$x\\le0$），求 $\\theta$ 的矩估计。","answer":"$\\hat{\\theta}=\\frac{1}{\\pi\\bar{X}^2}$","solution":"$E(X)=\\int_0^{+\\infty}x\\cdot2\\sqrt{\\frac{\\theta}{\\pi}}e^{-\\theta x^2}dx=\\int_0^{+\\infty}\\sqrt{\\frac{\\theta}{\\pi}}e^{-\\theta x^2}d(x^2)=\\frac{1}{\\sqrt{\\theta\\pi}}$。\n令 $E(X)=\\bar{X}$，解得 $\\hat{\\theta}=\\frac{1}{\\pi\\bar{X}^2}$。","kps":["moment"]},{"id":"8-S5","no":5,"type":"solution","stem":"某种合金弦抗拉强度 $X\\sim N(\\mu,\\sigma^2)$，由过去的经验可知 $\\mu=10560(\\mathrm{kg/cm^2})$，今用新工艺生产了一批弦线，随机抽取 10 根作抗拉试验，测得样本均值和样本标准差分别为 $\\bar{x}=10631.4(\\mathrm{kg/cm^2})$，$s=80.9(\\mathrm{kg/cm^2})$。问这批弦线的抗拉强度是否有显著地提高？（取 $\\alpha=0.05$）","answer":"拒绝 $H_0$，在 $\\alpha=0.05$ 下抗拉强度显著地提高","solution":"(1) $H_0:\\mu\\le10560$，$H_1:\\mu\u003e10560$。\n(2) 选取检验统计量 $T=\\frac{\\bar{X}-\\mu_0}{S/\\sqrt{n}}$。\n(3) 拒绝域 $W=\\{T\\ge t_\\alpha(n-1)\\}$。\n(4) $n=10$，$\\alpha=0.05$，查表 $t_{0.05}(9)=1.8331$；$t=\\frac{10631.4-10560}{80.9/\\sqrt{10}}=2.7909\u003e1.8331$。\n(5) 因为 $t\\in W$，故在 $\\alpha=0.05$ 下拒绝 $H_0$，即这批弦线的抗拉强度显著地提高。","kps":["testing"]}]},{"id":"proof","title":"四、证明题","questions":[{"id":"8-P1","no":1,"type":"solution","stem":"在均值为 $\\mu$，方差为 $\\sigma^2$ 的总体中，分别抽取容量为 $n_1,n_2$ 的两个独立样本，$\\bar{X}_1,\\bar{X}_2$ 分别是两样本的均值。(1) 试证：对于满足 $a+b=1$ 的任意常数 $a$ 和 $b$，$\\bar{Y}=a\\bar{X}_1+b\\bar{X}_2$ 都是 $\\mu$ 的无偏估计量；(2) 在上述形式的 $\\mu$ 的无偏估计量中确定常数 $a$ 和 $b$，使 $D(\\bar{Y})$ 达到最小。","answer":"(1) 见证明；(2) $a=\\frac{n_1}{n_1+n_2}$，$b=\\frac{n_2}{n_1+n_2}$","solution":"证明：(1) 显然 $\\bar{X}_1,\\bar{X}_2$ 都是 $\\mu$ 的估计量，又\n$E(\\bar{Y})=E(a\\bar{X}_1+b\\bar{X}_2)=aE(\\bar{X}_1)+bE(\\bar{X}_2)=a\\mu+b\\mu=\\mu$，\n所以 $\\bar{Y}$ 是 $\\mu$ 的无偏估计量。\n(2) $D(\\bar{Y})=a^2D(\\bar{X}_1)+b^2D(\\bar{X}_2)=\\frac{a^2\\sigma^2}{n_1}+\\frac{(1-a)^2\\sigma^2}{n_2}$。\n令 $f(a)=\\frac{a^2}{n_1}+\\frac{(1-a)^2}{n_2}$，$f'(a)=\\frac{2a}{n_1}-\\frac{2(1-a)}{n_2}=0$，\n得 $a=\\frac{n_1}{n_1+n_2}$，$b=\\frac{n_2}{n_1+n_2}$ 时，$D(\\bar{Y})$ 达到最小。","kps":["unbiased"]}]}]}],"knowledge":[{"id":"event","title":"随机事件与概率","points":[{"id":"event_ops","title":"事件的关系与运算","desc":"事件运算、互斥与对立、概率性质"},{"id":"classical","title":"古典概型与计数","desc":"排列组合、抽球、取数概率"},{"id":"conditional","title":"条件概率与全概率、贝叶斯","desc":"条件概率、乘法公式、全概率与贝叶斯公式"},{"id":"independence","title":"事件的独立性与伯努利概型","desc":"独立事件、独立重复试验、至少发生一次"}]},{"id":"rv1","title":"一维随机变量及其分布","points":[{"id":"pdf","title":"分布函数与概率密度","desc":"分布函数性质、密度归一化、离散分布律"},{"id":"common_dist","title":"常见分布","desc":"二项、泊松、均匀、正态等"},{"id":"transform","title":"随机变量函数的分布","desc":"线性变换、密度变换"}]},{"id":"rv2","title":"二维随机变量","points":[{"id":"joint","title":"联合分布、边缘分布与独立性","desc":"联合分布律/密度、边缘密度、独立性判断"},{"id":"normal2d","title":"二维正态分布","desc":"二维正态的边缘分布与独立性"}]},{"id":"digit","title":"数字特征","points":[{"id":"expectation","title":"期望与方差","desc":"数字特征公式、常见分布期望方差、线性组合"},{"id":"covariance","title":"协方差与相关系数","desc":"协方差、相关系数、方差和差公式"}]},{"id":"clt","title":"中心极限定理","points":[{"id":"clt","title":"中心极限定理","desc":"二项分布正态近似、独立同分布和的正态近似"}]},{"id":"stats","title":"数理统计基础","points":[{"id":"sample_stats","title":"样本均值、样本方差与统计量","desc":"样本统计量计算、统计量定义、样本均值分布"},{"id":"sampling_dist","title":"抽样分布（χ²、t、F）","desc":"χ²分布、t分布、F分布与正态总体样本的抽样分布"}]},{"id":"est","title":"参数估计","points":[{"id":"moment","title":"矩估计","desc":"用样本矩替换总体矩求估计量"},{"id":"mle","title":"极大似然估计","desc":"似然函数、对数似然、求导求解"},{"id":"unbiased","title":"无偏性与有效性","desc":"无偏估计、有效估计、估计量方差比较"}]},{"id":"ci","title":"区间估计","points":[{"id":"ci_mean","title":"正态总体均值的置信区间","desc":"σ已知的U区间、σ未知的t区间"},{"id":"ci_var","title":"正态总体方差的置信区间","desc":"χ²分布构造方差/标准差置信区间"}]},{"id":"test","title":"假设检验","points":[{"id":"testing","title":"正态总体的假设检验","desc":"均值的U检验、t检验，方差的χ²检验，双侧/单侧检验"}]}]}</script>
+<script>
+(function(){
+  "use strict";
+
+  var BANK = JSON.parse(document.getElementById("bank-data").textContent);
+  var TYPE_LABEL = { choice:"单项选择题", blank:"填空题", solution:"解答题" };
+  var TYPE_SHORT = { choice:"单选", blank:"填空", solution:"解答" };
+  var FUNCS = { ln:1, log:1, sin:1, cos:1, tan:1, exp:1, max:1, min:1, lim:1, det:1 };
+  var SYM = {
+    theta:"θ", lambda:"λ", alpha:"α", beta:"β", gamma:"γ", delta:"δ", epsilon:"ε", mu:"μ", nu:"ν",
+    sigma:"σ", tau:"τ", rho:"ρ", phi:"φ", Phi:"Φ", Gamma:"Γ", chi:"χ", pi:"π", omega:"ω", Omega:"Ω",
+    times:"×", cdot:"·", leq:"≤", le:"≤", geq:"≥", ge:"≥", neq:"≠", ne:"≠", approx:"≈", sim:"∼",
+    pm:"±", mp:"∓", in:"∈", notin:"∉", infty:"∞", to:"→", rightarrow:"→", leftarrow:"←",
+    sum:"∑", prod:"∏", int:"∫", partial:"∂", nabla:"∇", forall:"∀", exists:"∃", subset:"⊂", cup:"∪", cap:"∩", emptyset:"∅"
+  };
+
+  var ALL = [];
+  BANK.papers.forEach(function(p, pi){
+    p.sections.forEach(function(sec){
+      sec.questions.forEach(function(q){
+        ALL.push(Object.assign({}, q, {
+          paperId:p.id, paperIdx:pi+1, paperTitle:p.title, sectionTitle:sec.title,
+          paperName:p.short || ("复习卷 " + (pi+1))
+        }));
+      });
+    });
+  });
+  var BY_ID = {};
+  ALL.forEach(function(q){ BY_ID[q.id] = q; });
+  var KP_BY_ID = {}, KP_LIST = [];
+  (BANK.knowledge || []).forEach(function(ch){
+    ch.points.forEach(function(pt){
+      KP_BY_ID[pt.id] = { id:pt.id, title:pt.title, desc:pt.desc || "", chapterId:ch.id, chapterTitle:ch.title };
+      KP_LIST.push(KP_BY_ID[pt.id]);
+    });
+  });
+
+  function $(id){ return document.getElementById(id); }
+
+  /* ---------- storage ---------- */
+  var STORE_KEY = "prob-bank-progress-v2";
+  var UI_KEY = "prob-bank-ui-v2";
+  var PAGE_SIZES = [5, 8, 10];
+  var progress = {};
+  var ui = { paper:"all", type:"all", status:"all", query:"", locked:null, idx:0, lastId:null, pageSize:5, topic:"all", view:"practice" };
+  try { progress = JSON.parse(localStorage.getItem(STORE_KEY) || "{}") || {}; } catch(e){ progress = {}; }
+  try { Object.assign(ui, JSON.parse(localStorage.getItem(UI_KEY) || "{}") || {}); } catch(e){}
+  if (!ui.status) ui.status = "all";
+  if (!ui.paper) ui.paper = "all";
+  if (!ui.type) ui.type = "all";
+  if (!ui.topic) ui.topic = "all";
+  if (ui.view !== "topics") ui.view = "practice";
+  if (typeof ui.query !== "string") ui.query = "";
+  if (PAGE_SIZES.indexOf(ui.pageSize) < 0) ui.pageSize = 5;
+  var reveal = {};
+  ALL.forEach(function(q){ if (q.type === "solution" && progress[q.id]) reveal[q.id] = true; });
+
+  var state = { queue:[], idx:0, view: ui.view };
+
+  function saveProgress(){ try { localStorage.setItem(STORE_KEY, JSON.stringify(progress)); } catch(e){} }
+  function saveUi(){
+    try {
+      ui.idx = state.idx;
+      ui.view = state.view;
+      var c = state.queue[state.idx];
+      if (c) ui.lastId = c.id;
+      localStorage.setItem(UI_KEY, JSON.stringify(ui));
+    } catch(e){}
+  }
+
+  function pageSize(){ return ui.pageSize; }
+  function pageCount(){ return Math.ceil(state.queue.length / pageSize()) || 0; }
+  function curPage(){ return state.queue.length ? Math.floor(state.idx / pageSize()) : 0; }
+
+  /* ---------- math rendering ---------- */
+  function esc(s){
+    return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  }
+  function mathToHtml(src){
+    var i = 0;
+    function readDelim(){
+      if (src[i] === "\\") {
+        var ch = src[i+1]; i += 2;
+        if (ch === "{") return "{";
+        if (ch === "}") return "}";
+        if (ch === "|") return "‖";
+        return ch;
+      }
+      if (src[i] === ".") { i++; return ""; }
+      var c = src[i] || ""; i++; return c;
+    }
+    function parseAtom(){
+      var c = src[i];
+      if (c === undefined) return "";
+      if (c === "{") { i++; return parseSeq("}"); }
+      if (c === "^") { i++; return "<sup>" + parseArg() + "</sup>"; }
+      if (c === "_") { i++; return "<sub>" + parseArg() + "</sub>"; }
+      if (c === "\\") {
+        i++;
+        var cmd;
+        if (/[A-Za-z]/.test(src[i] || "")) {
+          var st = i; while (i < src.length && /[A-Za-z]/.test(src[i])) i++;
+          cmd = src.slice(st, i);
+        } else {
+          cmd = src[i] || ""; i++;
+        }
+        if (cmd === "frac" || cmd === "dfrac" || cmd === "tfrac") {
+          var a = parseArg(), b = parseArg();
+          return '<span class="frac"><span class="num">' + a + '</span><span class="den">' + b + '</span></span>';
+        }
+        if (cmd === "sqrt") {
+          while (src[i] === " ") i++;
+          var idx = "";
+          if (src[i] === "[") { i++; idx = parseSeq("]"); }
+          var r = parseArg();
+          return '<span class="sqrt">' + (idx ? '<sup class="sqrt-idx">' + idx + '</sup>' : '') +
+            '<span class="rad">√</span><span class="rad-body">' + r + '</span></span>';
+        }
+        if (cmd === "bar" || cmd === "overline") { return '<span class="bar">' + parseArg() + '</span>'; }
+        if (cmd === "hat" || cmd === "widehat" || cmd === "tilde") { return '<span class="hat">' + parseArg() + '</span>'; }
+        if (cmd === "left" || cmd === "right" || cmd === "big" || cmd === "Big" || cmd === "bigg" || cmd === "Bigg" || cmd === "bigl" || cmd === "bigr") {
+          return esc(readDelim());
+        }
+        if (cmd === "text" || cmd === "mathrm" || cmd === "operatorname") { return parseArg(); }
+        if (cmd === "," || cmd === ";" || cmd === ":" || cmd === " " || cmd === "!" || cmd === ">" || cmd === "quad" || cmd === "qquad") {
+          if (cmd === "quad" || cmd === "qquad") return "\u2003";
+          if (cmd === "!") return "";
+          return "\u2009";
+        }
+        if (cmd === "{" || cmd === "}") return esc(cmd);
+        if (cmd === "|") return "‖";
+        if (cmd === "%") return "%";
+        if (cmd === "$") return "$";
+        if (FUNCS[cmd]) return '<span class="fn">' + cmd + '</span>';
+        if (SYM[cmd] !== undefined) return SYM[cmd];
+        return esc(cmd);
+      }
+      i++;
+      if (c === "<") return "&lt;";
+      if (c === ">") return "&gt;";
+      if (c === "&") return "&amp;";
+      return c;
+    }
+    function parseArg(){
+      while (src[i] === " ") i++;
+      if (i >= src.length) return "";
+      if (src[i] === "{") { i++; return parseSeq("}"); }
+      return parseAtom();
+    }
+    function parseSeq(stop){
+      var out = "";
+      while (i < src.length) {
+        if (stop !== null && src[i] === stop) { i++; return out; }
+        out += parseAtom();
+      }
+      return out;
+    }
+    return parseSeq(null);
+  }
+  function renderText(s){
+    if (s === null || s === undefined) return "";
+    var str = String(s);
+    var parts = str.split(/(\$[^$]*\$)/g);
+    return parts.map(function(part){
+      if (part.length >= 2 && part[0] === "$" && part[part.length-1] === "$") {
+        return '<span class="math">' + mathToHtml(part.slice(1, -1)) + '</span>';
+      }
+      return esc(part).replace(/\n/g, "<br>");
+    }).join("");
+  }
+
+  /* ---------- blank answer grading (auto + self judge) ---------- */
+  function cleanAnswer(s){
+    var t = String(s).replace(/\$/g, "").trim();
+    var guard = 0;
+    while (t.indexOf("\\frac") >= 0 && guard++ < 20) {
+      t = t.replace(/\\[dt]?frac\s*\{([^{}]*)\}\s*\{([^{}]*)\}/g, "($1)/($2)");
+    }
+    t = t.replace(/\\(left|right|,)/g, "");
+    t = t.replace(/\(([0-9A-Za-z.]+)\)/g, "$1");
+    t = t.replace(/\\bar\s*\{([^{}]*)\}/g, "$1\u0304");
+    t = t.replace(/\\hat\s*\{([^{}]*)\}/g, "$1\u0302");
+    t = t.replace(/\\sqrt\s*\{([^{}]*)\}/g, "√($1)");
+    t = t.replace(/\\(times|cdot)/g, "*");
+    t = t.replace(/\\approx/g, "");
+    t = t.replace(/\\leq?/g, "<=").replace(/\\geq?/g, ">=");
+    t = t.replace(/\\theta/g, "θ").replace(/\\lambda/g, "λ").replace(/\\alpha/g, "α")
+         .replace(/\\mu/g, "μ").replace(/\\sigma/g, "σ").replace(/\\rho/g, "ρ")
+         .replace(/\\chi/g, "χ").replace(/\\pi/g, "π").replace(/\\Phi/g, "Φ");
+    t = t.replace(/\\[A-Za-z]+/g, "");
+    return t.replace(/\s+/g, "");
+  }
+  function normStr(s){
+    return String(s).replace(/\s+/g, "").toLowerCase()
+      .replace(/₁/g,"1").replace(/₂/g,"2").replace(/₃/g,"3").replace(/₄/g,"4").replace(/₅/g,"5").replace(/₆/g,"6")
+      .replace(/²/g,"^2").replace(/³/g,"^3").replace(/⁴/g,"^4")
+      .replace(/（/g,"(").replace(/）/g,")").replace(/，/g,",").replace(/；/g,";")
+      .replace(/[⁻−]/g,"-");
+  }
+  function exprValue(s){
+    var t = s.replace(/\s+/g, "").replace(/≈/g,"").replace(/×/g,"*").replace(/·/g,"*")
+      .replace(/−/g,"-").replace(/÷/g,"/").replace(/（/g,"(").replace(/）/g,")");
+    if (!/^[0-9.+\-*/()]+$/.test(t)) return null;
+    try {
+      var v = Function('"use strict";return (' + t + ')')();
+      return (typeof v === "number" && isFinite(v)) ? v : null;
+    } catch(e){ return null; }
+  }
+  function splitParts(s){
+    return String(s).split(/[；;\n]+/).map(function(x){ return x.trim(); }).filter(function(x){ return x.length; });
+  }
+  function extractAlts(part){
+    var alts = [part];
+    var re = /[（(]([^（）()]*)[）)]/g, m;
+    while ((m = re.exec(part))) {
+      var inner = m[1].trim();
+      if (/^[≈约或]/.test(inner)) {
+        var alt = inner.replace(/^[≈约或\s]+/, "").replace(/^或\s*/, "");
+        if (alt) alts.push(alt);
+      }
+    }
+    var base = part.replace(/[（(][≈约或][^（）()]*[）)]/g, "");
+    if (base !== part) alts.push(base);
+    return alts;
+  }
+  function checkBlank(user, ans){
+    var es = splitParts(ans);
+    if (!es.length) return false;
+    var us = es.length > 1 ? String(user).split(/[；;,\n，]+/).map(function(x){ return x.trim(); }).filter(function(x){ return x.length; }) : splitParts(user);
+    if (!us.length || us.length !== es.length) return false;
+    for (var k = 0; k < es.length; k++) {
+      var alts = extractAlts(es[k]);
+      var uClean = cleanAnswer(us[k]);
+      var uNorm = normStr(uClean);
+      var uv = exprValue(uClean);
+      var ok = false;
+      for (var a = 0; a < alts.length; a++) {
+        var ac = cleanAnswer(alts[a]);
+        if (normStr(ac) === uNorm) { ok = true; break; }
+        var av = exprValue(ac);
+        if (uv !== null && av !== null && Math.abs(uv - av) <= Math.max(1e-3, Math.abs(av) * 0.002)) { ok = true; break; }
+      }
+      if (!ok) return false;
+    }
+    return true;
+  }
+
+  /* ---------- queue / filters ---------- */
+  function matchFilters(q){
+    if (ui.paper !== "all" && q.paperId !== ui.paper) return false;
+    if (ui.type !== "all" && q.type !== ui.type) return false;
+    if (ui.topic !== "all" && (!q.kps || q.kps.indexOf(ui.topic) < 0)) return false;
+    if (ui.status !== "all") {
+      var r = progress[q.id];
+      if (ui.status === "todo") { if (r && (r.status === "correct" || r.status === "wrong")) return false; }
+      else if (ui.status === "wrong") { if (!r || r.status !== "wrong") return false; }
+      else if (ui.status === "correct") { if (!r || r.status !== "correct") return false; }
+    }
+    var kq = ui.query.trim().toLowerCase();
+    if (kq) {
+      var hay = [q.stem, q.answer || "", q.analysis || "", q.solution || "",
+        q.options ? Object.values(q.options).join(" ") : "", q.id, q.sectionTitle].join(" ").toLowerCase();
+      if (hay.indexOf(kq) < 0) return false;
+    }
+    return true;
+  }
+  function computeQueue(){
+    if (Array.isArray(ui.locked)) {
+      return ui.locked.map(function(id){ return BY_ID[id]; }).filter(Boolean);
+    }
+    return ALL.filter(matchFilters);
+  }
+  function rebuild(keepId){
+    state.queue = computeQueue();
+    if (!state.queue.length) { state.idx = 0; return; }
+    if (keepId) {
+      var k = -1;
+      for (var j = 0; j < state.queue.length; j++) if (state.queue[j].id === keepId) { k = j; break; }
+      state.idx = k >= 0 ? Math.floor(k / pageSize()) * pageSize() : 0;
+    } else {
+      var maxStart = Math.max(0, Math.floor((state.queue.length - 1) / pageSize()) * pageSize());
+      state.idx = Math.max(0, Math.min(state.idx, maxStart));
+      state.idx = Math.floor(state.idx / pageSize()) * pageSize();
+    }
+  }
+  function getStats(){
+    var done = 0, correct = 0, wrong = 0;
+    ALL.forEach(function(q){
+      var r = progress[q.id];
+      if (!r) return;
+      if (r.status === "correct") { done++; correct++; }
+      else if (r.status === "wrong") { done++; wrong++; }
+    });
+    return { done:done, correct:correct, wrong:wrong };
+  }
+
+  /* ---------- render ---------- */
+  function renderSidebar(){
+    var st = getStats();
+    var pct = ALL.length ? Math.round(st.done / ALL.length * 100) : 0;
+    $("progText").textContent = st.done + " / " + ALL.length;
+    $("progFill").style.width = pct + "%";
+    $("accText").textContent = st.done ? Math.round(st.correct / st.done * 100) + "%" : "—";
+    $("wrongText").textContent = st.wrong;
+
+    var ph = '<button class="nav-item' + (state.view === "practice" && ui.paper === "all" && ui.topic === "all" && !ui.locked ? " active" : "") +
+      '" data-paper="all"><span>全部题目</span><span class="count">' + ALL.length + '</span></button>';
+    BANK.papers.forEach(function(p, idx){
+      var total = 0, d = 0;
+      ALL.forEach(function(q){
+        if (q.paperId !== p.id) return;
+        total++;
+        var r = progress[q.id];
+        if (r && (r.status === "correct" || r.status === "wrong")) d++;
+      });
+      ph += '<button class="nav-item' + (state.view === "practice" && ui.paper === p.id && ui.topic === "all" && !ui.locked ? " active" : "") +
+        '" data-paper="' + p.id + '"><span>' + esc(p.short || ("复习卷 " + (idx+1))) + '</span><span class="count">' + d + '/' + total + '</span></button>';
+    });
+    $("paperNav").innerHTML = ph;
+
+    var kh = '<button class="nav-item' + (state.view === "topics" ? " active" : "") +
+      '" id="btnTopicsOverview"><span>知识点总览</span><span class="count">' + KP_LIST.length + '</span></button>';
+    (BANK.knowledge || []).forEach(function(ch){
+      var activeCh = state.view === "practice" && ui.topic !== "all" && ch.points.some(function(pt){ return pt.id === ui.topic; });
+      kh += '<details class="kp-group"' + (activeCh ? " open" : "") + '><summary><span>' + esc(ch.title) + '</span><span class="kp-count">' + ch.points.length + '</span></summary>';
+      ch.points.forEach(function(pt){
+        var stp = topicStats(pt.id);
+        kh += '<button class="nav-item' + (state.view === "practice" && ui.topic === pt.id && !ui.locked ? " active" : "") +
+          '" data-topic="' + pt.id + '"><span>' + esc(pt.title) + '</span><span class="count">' + stp.done + '/' + stp.total + '</span></button>';
+      });
+      kh += '</details>';
+    });
+    $("topicNav").innerHTML = kh;
+
+    var scope = ALL.filter(function(q){ return ui.topic === "all" || (q.kps && q.kps.indexOf(ui.topic) >= 0); });
+    var scopeDone = 0, scopeCorrect = 0, scopeWrong = 0;
+    scope.forEach(function(q){
+      var r = progress[q.id];
+      if (r && r.status === "correct") { scopeDone++; scopeCorrect++; }
+      else if (r && r.status === "wrong") { scopeDone++; scopeWrong++; }
+    });
+
+    var types = [["all","全部"],["choice","单选"],["blank","填空"],["solution","解答"]];
+    var th = "";
+    types.forEach(function(t){
+      var n = t[0] === "all" ? scope.length : scope.filter(function(q){ return q.type === t[0]; }).length;
+      th += '<button class="chip' + (ui.type === t[0] && !ui.locked ? " active" : "") + '" data-type="' + t[0] + '">' +
+        t[1] + ' <small>' + n + '</small></button>';
+    });
+    $("typeNav").innerHTML = th;
+
+    var todo = scope.length - scopeDone;
+    var statuses = [["all","全部"],["todo","未做"],["correct","做对"],["wrong","错题"]];
+    var sh = "";
+    statuses.forEach(function(t){
+      var n = t[0] === "all" ? scope.length : t[0] === "todo" ? todo : t[0] === "correct" ? scopeCorrect : scopeWrong;
+      sh += '<button class="chip' + (ui.status === t[0] && !ui.locked ? " active" : "") + '" data-status="' + t[0] + '">' +
+        t[1] + ' <small>' + n + '</small></button>';
+    });
+    $("statusNav").innerHTML = sh;
+    $("searchInput").value = ui.query;
+  }
+
+  function renderTop(){
+    if (state.view === "topics") {
+      var allSt = getStats();
+      $("crumb").textContent = "按知识点学习";
+      $("counter").textContent = KP_LIST.length + " 个知识点 · 点选任意知识点开始练习";
+      $("topFill").style.width = (ALL.length ? allSt.done / ALL.length * 100 : 0) + "%";
+      $("btnExitRandom").style.display = "none";
+      var selT = $("pageSizeSel");
+      if (selT) selT.value = String(ui.pageSize);
+      return;
+    }
+    var total = state.queue.length;
+    var crumb;
+    if (ui.locked) {
+      crumb = "随机练习 · 共 " + total + " 题";
+    } else if (ui.topic !== "all") {
+      var kp = KP_BY_ID[ui.topic];
+      var tbits = ["知识点"];
+      if (kp) { tbits.push(kp.chapterTitle); tbits.push(kp.title); }
+      if (ui.type !== "all") tbits.push(TYPE_LABEL[ui.type]);
+      if (ui.status !== "all") tbits.push({ todo:"未做", correct:"做对", wrong:"错题" }[ui.status]);
+      if (ui.query.trim()) tbits.push("搜索“" + ui.query.trim() + "”");
+      crumb = tbits.join(" · ");
+    } else {
+      var bits = [];
+      if (ui.paper === "all") bits.push("全部试卷");
+      else {
+        var pn = "";
+        BANK.papers.forEach(function(p, idx){ if (p.id === ui.paper) pn = p.short || ("复习卷 " + (idx+1)); });
+        bits.push(pn);
+      }
+      if (ui.type !== "all") bits.push(TYPE_LABEL[ui.type]);
+      if (ui.status !== "all") bits.push({ todo:"未做", correct:"做对", wrong:"错题" }[ui.status]);
+      if (ui.query.trim()) bits.push("搜索“" + ui.query.trim() + "”");
+      crumb = bits.join(" · ");
+    }
+    $("crumb").textContent = crumb;
+    var P = pageSize();
+    var start = state.idx;
+    var end = Math.min(start + P, total);
+    if (total) {
+      var range = (start + 1 === end) ? String(start + 1) : (start + 1) + "–" + end;
+      $("counter").textContent = "第 " + range + " 题 / 共 " + total + " 题 · 第 " + (curPage() + 1) + " / " + pageCount() + " 页";
+      $("topFill").style.width = (end / total * 100) + "%";
+    } else {
+      $("counter").textContent = "0 题";
+      $("topFill").style.width = "0%";
+    }
+    $("btnExitRandom").style.display = ui.locked ? "" : "none";
+    var sel = $("pageSizeSel");
+    if (sel) sel.value = String(ui.pageSize);
+  }
+
+  function questionHtml(q, qi){
+    var rec = progress[q.id];
+    var answered = !!(rec && (rec.status === "correct" || rec.status === "wrong"));
+    var html = "";
+    html += '<div class="card-meta">' +
+      '<span class="tag">' + esc(q.paperName) + '</span>' +
+      '<span class="tag type">' + ((q.sectionTitle && q.sectionTitle.indexOf("证明") >= 0) ? "证明题" : TYPE_LABEL[q.type]) + '</span>' +
+      (q.kps || []).map(function(pid){
+        var kp = KP_BY_ID[pid];
+        return kp ? '<span class="tag kp" title="' + esc(kp.chapterTitle) + '">' + esc(kp.title) + '</span>' : "";
+      }).join("") +
+      '<span class="tag ghost">第 ' + esc(String(q.no)) + ' 题</span>' +
+      (rec ? '<span class="tag ' + (rec.status === "correct" ? "ok" : rec.status === "wrong" ? "bad" : "pending") + '">' +
+        (rec.status === "correct" ? "已做对" : rec.status === "wrong" ? "错题" : "待判定") + '</span>' : "") +
+      '</div>';
+
+    html += '<div class="question-body">';
+    html += '<div class="stem">' + renderText(q.stem) + '</div>';
+
+    if (q.type === "choice") {
+      html += '<div class="options">';
+      Object.keys(q.options || {}).forEach(function(key){
+        var cls = "opt";
+        if (answered) {
+          if (key === q.answer) cls += " correct";
+          else if (rec.chosen === key) cls += " wrong";
+          else cls += " dim";
+        }
+        html += '<button class="' + cls + '" data-opt="' + esc(key) + '"' + (answered ? " disabled" : "") +
+          '><span class="opt-key">' + esc(key) + '</span><span class="opt-text">' + renderText(q.options[key]) + '</span></button>';
+      });
+      html += '</div>';
+      if (answered) {
+        var ok = rec.status === "correct";
+        html += '<div class="answer-box">' +
+          '<div class="result ' + (ok ? "ok" : "bad") + '">' + (ok ? "✓ 回答正确" : "✗ 回答错误") +
+          '　你的选择：<b>' + esc(rec.chosen || "") + '</b>，正确答案：<b>' + esc(q.answer) + '</b></div>' +
+          (q.analysis ? '<div class="analysis"><b>解析：</b>' + renderText(q.analysis) + '</div>' : "") +
+          '<div class="box-foot"><button class="link-btn" data-retry>重做此题</button></div>' +
+          '</div>';
+      }
+    } else if (q.type === "blank") {
+      var revealed = !!reveal[q.id];
+      var val = rec && rec.input ? esc(rec.input) : "";
+      html += '<div class="blank-row">' +
+        '<input class="blank-input" value="' + val + '" placeholder="输入你的答案（多个空用分号隔开）"' +
+        (answered ? " disabled" : "") + ' autocomplete="off">' +
+        (answered ? "" : '<button class="btn primary" data-submit-q>提交</button>') +
+        (answered ? "" : '<button class="btn ghost" data-reveal-q>' + (revealed ? "收起答案" : "显示答案") + '</button>') +
+        '</div>';
+      if (rec && rec.status === "pending") {
+        html += '<div class="answer-box">' +
+          '<div class="result neutral">系统未能自动判定，请对照参考答案自评</div>' +
+          '<div class="ans-line"><b>你的答案：</b>' + esc(rec.input) + '</div>' +
+          '<div class="ans-line"><b>参考答案：</b>' + renderText(q.answer) + '</div>' +
+          (q.analysis ? '<div class="analysis"><b>解析：</b>' + renderText(q.analysis) + '</div>' : "") +
+          '<div class="self-judge">' +
+          '<button class="btn ok-btn" data-judge="correct">✓ 我答对了</button>' +
+          '<button class="btn bad-btn" data-judge="wrong">✗ 我答错了</button>' +
+          '<button class="link-btn" data-retry>重新作答</button>' +
+          '</div></div>';
+      } else if (answered) {
+        var okb = rec.status === "correct";
+        html += '<div class="answer-box">' +
+          '<div class="result ' + (okb ? "ok" : "bad") + '">' + (okb ? "✓ 回答正确" : "✗ 回答错误") + '</div>' +
+          (okb ? "" : '<div class="ans-line"><b>你的答案：</b>' + esc(rec.input || "") + '</div>') +
+          '<div class="ans-line"><b>参考答案：</b>' + renderText(q.answer) + '</div>' +
+          (q.analysis ? '<div class="analysis"><b>解析：</b>' + renderText(q.analysis) + '</div>' : "") +
+          '<div class="box-foot"><button class="link-btn" data-retry>重做此题</button></div>' +
+          '</div>';
+      } else if (revealed) {
+        html += '<div class="answer-box">' +
+          '<div class="ans-line"><b>参考答案：</b>' + renderText(q.answer) + '</div>' +
+          (q.analysis ? '<div class="analysis"><b>解析：</b>' + renderText(q.analysis) + '</div>' : "") +
+          '</div>';
+      }
+    } else {
+      var shown = !!reveal[q.id];
+      html += '<div class="sol-actions"><button class="btn primary" data-toggle-sol>' + (shown ? "收起解答" : "显示解答") + '</button></div>';
+      if (shown) {
+        html += '<div class="answer-box">' +
+          '<div class="ans-line"><b>参考答案：</b>' + renderText(q.answer) + '</div>' +
+          '<div class="analysis"><b>解答：</b><div class="sol-text">' + renderText(q.solution) + '</div></div>' +
+          '<div class="self-judge"><span class="judge-label">对照答案自评：</span>' +
+          '<button class="btn ok-btn' + (rec && rec.status === "correct" ? " on" : "") + '" data-judge="correct">✓ 我学会了</button>' +
+          '<button class="btn bad-btn' + (rec && rec.status === "wrong" ? " on" : "") + '" data-judge="wrong">✗ 我还不会</button>' +
+          '</div></div>';
+      }
+    }
+    html += '</div>';
+    return html;
+  }
+
+  function topicStats(pid){
+    var total = 0, done = 0;
+    ALL.forEach(function(q){
+      if (!q.kps || q.kps.indexOf(pid) < 0) return;
+      total++;
+      var r = progress[q.id];
+      if (r && (r.status === "correct" || r.status === "wrong")) done++;
+    });
+    return { total: total, done: done };
+  }
+
+  function renderTopics(){
+    var wrap = $("qpage");
+    var html = '<div class="topics-head"><div><h2>按知识点学习</h2><p>选择一个知识点，直接刷该考点的题目。</p></div>' +
+      '<button class="btn ghost" data-view="practice">返回刷题</button></div>';
+    (BANK.knowledge || []).forEach(function(ch){
+      var chIds = ch.points.map(function(pt){ return pt.id; });
+      var chTotal = 0, chDone = 0;
+      ALL.forEach(function(q){
+        if (!q.kps || !q.kps.some(function(pid){ return chIds.indexOf(pid) >= 0; })) return;
+        chTotal++;
+        var r = progress[q.id];
+        if (r && (r.status === "correct" || r.status === "wrong")) chDone++;
+      });
+      html += '<div class="topic-chapter"><div class="topic-chapter-head"><h3>' + esc(ch.title) + '</h3><span class="muted">' + chDone + '/' + chTotal + '</span></div><div class="topic-grid">';
+      ch.points.forEach(function(pt){
+        var stp = topicStats(pt.id);
+        var pct = stp.total ? Math.round(stp.done / stp.total * 100) : 0;
+        html += '<button class="topic-card' + (ui.topic === pt.id && state.view === "practice" ? " active" : "") + '" data-topic="' + pt.id + '">' +
+          '<div class="topic-title">' + esc(pt.title) + '</div>' +
+          '<div class="topic-desc">' + esc(pt.desc || "") + '</div>' +
+          '<div class="topic-meta"><span>' + stp.total + ' 题</span><span>已做 ' + stp.done + '</span></div>' +
+          '<div class="bar topic-bar"><div class="bar-fill" style="width:' + pct + '%"></div></div>' +
+          '</button>';
+      });
+      html += '</div></div>';
+    });
+    html += '</div>';
+    wrap.innerHTML = html;
+  }
+
+  function renderPage(){
+    if (state.view === "topics") { renderTopics(); return; }
+    var wrap = $("qpage");
+    var total = state.queue.length;
+    if (!total) {
+      wrap.innerHTML = '<div class="empty"><div class="empty-icon">🔎</div><p>当前筛选下没有题目</p>' +
+        '<p class="muted">可以切换左侧的试卷 / 题型 / 状态，或者清空搜索关键词。</p></div>';
+      return;
+    }
+    var P = pageSize();
+    var start = state.idx, end = Math.min(start + P, total);
+    var html = "";
+    for (var i = start; i < end; i++) {
+      var q = state.queue[i];
+      html += '<div class="q-item" data-qid="' + esc(q.id) + '" data-qi="' + i + '">' + questionHtml(q, i) + '</div>';
+    }
+    var p = curPage() + 1, pc = pageCount();
+    html += '<div class="page-nav">' +
+      '<button class="btn ghost" data-page="prev"' + (p <= 1 ? " disabled" : "") + '>← 上一页</button>' +
+      '<span class="nav-pos">第 ' + p + ' / ' + pc + ' 页</span>' +
+      '<button class="btn primary" data-page="next"' + (p >= pc ? " disabled" : "") + '>下一页 →</button>' +
+      '</div>';
+    wrap.innerHTML = html;
+    $("btnExitRandom").style.display = ui.locked ? "" : "none";
+  }
+
+  function updateCard(qid){
+    var q = BY_ID[qid]; if (!q) return;
+    var idx = -1;
+    for (var i = 0; i < state.queue.length; i++) if (state.queue[i].id === qid) { idx = i; break; }
+    var item = document.querySelector('.q-item[data-qid="' + qid + '"]');
+    if (!item) return;
+    item.innerHTML = questionHtml(q, idx);
+  }
+
+  function refresh(){ renderSidebar(); renderTop(); renderPage(); }
+  function renderAll(){ refresh(); }
+
+  function flashCard(qid){
+    setTimeout(function(){
+      var el = document.querySelector('.q-item[data-qid="' + qid + '"]');
+      if (!el) return;
+      el.scrollIntoView({ behavior:"smooth", block:"center" });
+      el.classList.add("flash");
+      setTimeout(function(){ el.classList.remove("flash"); }, 1600);
+    }, 60);
+  }
+
+  function submitBlank(q, item){
+    var inp = item ? item.querySelector(".blank-input") : null;
+    if (!inp || !q) return;
+    var val = inp.value.trim();
+    if (!val) {
+      inp.focus();
+      inp.classList.add("shake");
+      setTimeout(function(){ inp.classList.remove("shake"); }, 400);
+      return;
+    }
+    var ok = checkBlank(val, q.answer);
+    progress[q.id] = { status: ok ? "correct" : "pending", input: val, ts: Date.now() };
+    saveProgress(); updateCard(q.id); renderSidebar(); renderTop();
+  }
+
+  function goPage(p){
+    if (state.view === "topics") return;
+    var pc = pageCount();
+    if (!pc) return;
+    p = Math.max(0, Math.min(p, pc - 1));
+    var old = curPage();
+    state.idx = p * pageSize();
+    saveUi();
+    renderTop();
+    var wrap = $("qpage");
+    wrap.style.setProperty("--dx", (p >= old ? "16px" : "-16px"));
+    wrap.classList.remove("page-enter");
+    renderPage();
+    void wrap.offsetWidth;
+    wrap.classList.add("page-enter");
+    if (window.scrollY > 0) window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  /* ---------- sheet (answer card) ---------- */
+  function openSheet(){
+    var body = $("modalBody");
+    var h = '<div class="sheet-legend"><span class="lg ok">做对</span><span class="lg bad">错题</span>' +
+      '<span class="lg pending">待判定</span><span class="lg cur">当前页</span></div><div class="sheet-grid">';
+    var P = pageSize();
+    state.queue.forEach(function(q, i){
+      var r = progress[q.id];
+      var cls = "";
+      if (r && r.status === "correct") cls = "ok";
+      else if (r && r.status === "wrong") cls = "bad";
+      else if (r && r.status === "pending") cls = "pending";
+      if (i >= state.idx && i < state.idx + P) cls += " cur";
+      h += '<button class="sheet-item ' + cls + '" data-goto="' + i + '" title="' + esc(q.paperName) + ' ' +
+        TYPE_SHORT[q.type] + ' ' + esc(String(q.no)) + '">' + q.paperIdx + '-' + esc(String(q.no)) + '</button>';
+    });
+    h += '</div>';
+    body.innerHTML = h;
+    body.querySelectorAll("[data-goto]").forEach(function(b){
+      b.addEventListener("click", function(){
+        var i = parseInt(b.getAttribute("data-goto"), 10);
+        if (isNaN(i) || i < 0 || i >= state.queue.length) return;
+        var target = state.queue[i];
+        state.idx = Math.floor(i / pageSize()) * pageSize();
+        saveUi(); renderTop(); renderPage(); closeSheet();
+        flashCard(target.id);
+      });
+    });
+    $("modal").classList.add("open");
+    $("overlay").classList.add("open");
+  }
+  function closeSheet(){
+    $("modal").classList.remove("open");
+    if (!$("sidebar").classList.contains("open")) $("overlay").classList.remove("open");
+  }
+  function closeMobile(){
+    $("sidebar").classList.remove("open");
+    if (!$("modal").classList.contains("open")) $("overlay").classList.remove("open");
+  }
+
+  function openTopics(){
+    ui.topic = "all";
+    ui.locked = null;
+    state.view = "topics";
+    state.idx = 0;
+    rebuild(null);
+    saveUi(); renderAll(); closeMobile();
+  }
+
+  function applyTopic(pid){
+    if (!KP_BY_ID[pid]) return;
+    ui.topic = pid;
+    ui.paper = "all"; ui.type = "all"; ui.status = "all"; ui.query = "";
+    ui.locked = null; state.view = "practice"; state.idx = 0;
+    rebuild(null); saveUi(); renderAll(); closeMobile();
+  }
+
+  function applyFilters(){
+    ui.locked = null;
+    state.view = "practice";
+    state.idx = 0;
+    rebuild(null);
+    saveUi();
+    renderAll();
+    closeMobile();
+  }
+
+  /* ---------- events ---------- */
+  function curQ(el){
+    var item = el.closest ? el.closest(".q-item") : null;
+    if (!item) return null;
+    return BY_ID[item.getAttribute("data-qid")] || null;
+  }
+
+  function onPageClick(e){
+    var tc = e.target.closest("[data-topic]");
+    if (tc) { applyTopic(tc.getAttribute("data-topic")); return; }
+    if (e.target.closest('[data-view="practice"]')) { state.view = "practice"; saveUi(); renderAll(); return; }
+    var pb = e.target.closest("[data-page]");
+    if (pb) {
+      if (!pb.disabled) goPage(curPage() + (pb.getAttribute("data-page") === "next" ? 1 : -1));
+      return;
+    }
+    var q = curQ(e.target); if (!q) return;
+    var item = e.target.closest(".q-item");
+    var opt = e.target.closest("[data-opt]");
+    if (opt) {
+      var key = opt.getAttribute("data-opt");
+      var ok = key === q.answer;
+      progress[q.id] = { status: ok ? "correct" : "wrong", chosen: key, ts: Date.now() };
+      saveProgress(); updateCard(q.id); renderSidebar(); renderTop();
+      return;
+    }
+    var jb = e.target.closest("[data-judge]");
+    if (jb) {
+      var st = jb.getAttribute("data-judge");
+      var rec = progress[q.id] || {};
+      progress[q.id] = Object.assign({}, rec, { status: st, ts: Date.now() });
+      saveProgress(); updateCard(q.id); renderSidebar(); renderTop();
+      return;
+    }
+    if (e.target.closest("[data-retry]")) {
+      delete progress[q.id]; delete reveal[q.id];
+      saveProgress(); updateCard(q.id); renderSidebar(); renderTop();
+      return;
+    }
+    if (e.target.closest("[data-submit-q]")) { submitBlank(q, item); return; }
+    if (e.target.closest("[data-reveal-q]") || e.target.closest("[data-toggle-sol]")) {
+      if (reveal[q.id]) delete reveal[q.id]; else reveal[q.id] = true;
+      updateCard(q.id);
+      return;
+    }
+  }
+
+  function wire(){
+    $("paperNav").addEventListener("click", function(e){
+      var b = e.target.closest("[data-paper]"); if (!b) return;
+      ui.topic = "all"; ui.paper = b.getAttribute("data-paper"); applyFilters();
+    });
+    $("topicNav").addEventListener("click", function(e){
+      if (e.target.closest("#btnTopicsOverview")) { openTopics(); return; }
+      var b = e.target.closest("[data-topic]"); if (!b) return;
+      applyTopic(b.getAttribute("data-topic"));
+    });
+    $("typeNav").addEventListener("click", function(e){
+      var b = e.target.closest("[data-type]"); if (!b) return;
+      ui.type = b.getAttribute("data-type"); applyFilters();
+    });
+    $("statusNav").addEventListener("click", function(e){
+      var b = e.target.closest("[data-status]"); if (!b) return;
+      ui.status = b.getAttribute("data-status"); applyFilters();
+    });
+    var searchTimer;
+    $("searchInput").addEventListener("input", function(e){
+      ui.query = e.target.value;
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(function(){
+        ui.locked = null; state.view = "practice"; state.idx = 0; rebuild(null); saveUi(); renderAll();
+      }, 150);
+    });
+    $("btnContinue").addEventListener("click", function(){
+      ui.paper = "all"; ui.type = "all"; ui.status = "all"; ui.query = ""; ui.locked = null; ui.topic = "all";
+      state.view = "practice";
+      state.idx = 0; rebuild(null);
+      var k = -1;
+      for (var j = 0; j < state.queue.length; j++) {
+        var r = progress[state.queue[j].id];
+        if (!(r && (r.status === "correct" || r.status === "wrong"))) { k = j; break; }
+      }
+      if (k >= 0) state.idx = Math.floor(k / pageSize()) * pageSize();
+      saveUi(); renderAll(); closeMobile();
+    });
+    $("btnRandom").addEventListener("click", function(){
+      var base = ALL.filter(matchFilters);
+      if (!base.length) { alert("当前筛选下没有题目，试试切换筛选条件。"); return; }
+      var arr = base.slice();
+      for (var i = arr.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp;
+      }
+      ui.locked = arr.slice(0, Math.min(10, arr.length)).map(function(q){ return q.id; });
+      state.view = "practice";
+      state.idx = 0; rebuild(null); saveUi(); renderAll(); closeMobile();
+    });
+    $("btnWrong").addEventListener("click", function(){
+      ui.paper = "all"; ui.type = "all"; ui.status = "wrong"; ui.query = ""; ui.topic = "all"; applyFilters();
+    });
+    $("btnReset").addEventListener("click", function(){
+      if (!confirm("确定要清空全部练习进度和错题记录吗？此操作不可撤销。")) return;
+      progress = {}; reveal = {};
+      saveProgress(); saveUi(); refresh();
+    });
+    $("btnCard").addEventListener("click", openSheet);
+    $("btnCloseModal").addEventListener("click", closeSheet);
+    $("overlay").addEventListener("click", function(){ closeSheet(); closeMobile(); });
+    $("btnMenu").addEventListener("click", function(){
+      $("sidebar").classList.toggle("open");
+      $("overlay").classList.toggle("open");
+    });
+    $("btnExitRandom").addEventListener("click", function(){
+      ui.locked = null; state.idx = 0; rebuild(null); saveUi(); renderAll();
+    });
+    var sel = $("pageSizeSel");
+    if (sel) {
+      sel.value = String(ui.pageSize);
+      sel.addEventListener("change", function(){
+        ui.pageSize = parseInt(sel.value, 10) || 5;
+        if (PAGE_SIZES.indexOf(ui.pageSize) < 0) ui.pageSize = 5;
+        state.idx = Math.floor(state.idx / ui.pageSize) * ui.pageSize;
+        saveUi(); renderTop(); renderPage();
+      });
+    }
+    $("qpage").addEventListener("click", onPageClick);
+    $("qpage").addEventListener("keydown", function(e){
+      if (e.key !== "Enter") return;
+      var inp = e.target.closest ? e.target.closest(".blank-input") : null;
+      if (!inp) return;
+      var item = inp.closest(".q-item");
+      var q = BY_ID[item.getAttribute("data-qid")];
+      e.preventDefault();
+      if (q) submitBlank(q, item);
+    });
+    document.addEventListener("keydown", function(e){
+      if (e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+      if (e.key === "ArrowLeft") goPage(curPage() - 1);
+      else if (e.key === "ArrowRight") goPage(curPage() + 1);
+    });
+  }
+
+  /* ---------- init ---------- */
+  state.queue = computeQueue();
+  (function initIdx(){
+    var idx = 0;
+    if (ui.lastId) {
+      for (var j = 0; j < state.queue.length; j++) if (state.queue[j].id === ui.lastId) { idx = j; break; }
+    }
+    if (idx === 0 && typeof ui.idx === "number") {
+      idx = Math.min(Math.max(0, ui.idx), Math.max(0, state.queue.length - 1));
+    }
+    var P = pageSize();
+    state.idx = Math.floor(Math.min(idx, Math.max(0, state.queue.length - 1)) / P) * P;
+  })();
+  wire();
+  renderAll();
+  var bsub = $("brandSub"); if (bsub) bsub.textContent = "复习题库 · " + BANK.papers.length + " 套 " + ALL.length + " 题";
+  var mfoot = $("mainFoot"); if (mfoot) mfoot.textContent = "概率论与数理统计 · " + BANK.papers.length + " 套题库 · 离线可用，进度自动保存在本机";
+})();
+</script>
+</body>
+</html>
